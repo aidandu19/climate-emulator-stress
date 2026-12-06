@@ -4,3 +4,5 @@ __pycache__/
 runs/
 data/reduced/annual_indices.nc
 data/reduced/latest_daily.npy
+data/library/*.npz
+scratch/

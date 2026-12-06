@@ -47,6 +47,16 @@ where to spend diligence time.
   globe turns to that asset; a side panel shows what drives the loss and the before/after weather numbers.
 - Then four world maps of change (hot days, daily max, cooling demand, rainfall), and every assumption in a table.
 
+## The new bits, in plain English (El Niño, storms, 1-in-50 heat)
+
+**The globe now plays real weather.** "This is Hurricane Harvey and Irma, the actual 2017 weather from the ERA5 reanalysis, every six hours, replayed two degrees warmer. You can switch to the 2003 European heatwave or the 2021 Pacific Northwest heat dome." The white is rain, the colour is temperature.
+
+**El Niño selector.** "Climate risk is not one number. Which kind of year you get matters as much as the warming. I tagged every year since 1979 as super El Niño, El Niño, neutral or La Niña using NOAA's index, and you can rerun the portfolio using only those years." At +2 °C, El Niño years are the worst (about -$570m) and super El Niño years the mildest (about -$290m), because those years bring rain to the farm belts that hurt most in the dry years. Say clearly that super El Niño is only three years (1983, 1998, 2016), so it is an illustration, not a forecast.
+
+**1-in-50-year heat.** "For each asset I took its hottest day of every year for 44 years and fitted the standard extreme-value distribution. Today's 1-in-50-year hottest day becomes a roughly every-7-years event at +1 °C and an every-2-years event at +2 °C." That is the line that lands with allocators: the tail becomes the norm.
+
+**If asked why no GPU:** "The historical record already has the physics in it. A neural emulator on a GPU gives you thousands of new synthetic years and better tail estimates; that is the upgrade path, and the code for it is in the repo."
+
 ## Questions you will get, and answers
 - **"Is this a forecast?"** No. It is a sensitivity test: what if today's weather were warmer. Useful for
   ranking exposure, not pricing it.

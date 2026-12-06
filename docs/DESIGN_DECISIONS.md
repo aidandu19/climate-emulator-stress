@@ -43,3 +43,9 @@ it renders anywhere, needs no 3D library, and the whole page loads about 1.3 MB.
 ## 9. What it is not
 Not a forecast, not a damage model for underwriting, and the portfolio is illustrative. It is a
 transparent, rerunnable stress test that shows where to look first.
+
+## 10. El Niño selector, event replays and 1-in-50 heat (no GPU)
+- **Library:** every year 1979-2022 is replayed, warmed to today's climate by the long-run trend only. That keeps each year's own El Niño or La Niña signal, so years can be grouped by ENSO phase (NOAA ONI, winter peak, weak years excluded).
+- **Small samples:** super El Niño is 3 years, so treat that result as a story, not a statistic. The page says how many years sit behind each choice.
+- **1-in-50 heat:** GEV fitted by L-moments to the 44 annual hottest days at each grid cell (Hosking 1990), refit after shifting by +1 and +2 °C. It assumes the shape of the extremes stays the same and only the level moves. That is the standard first-order assumption, and it is probably conservative for heat domes.
+- **Events:** the real 6-hourly ERA5 weather replayed and warmed by the local pattern. Storm tracks and timing stay historical; only the temperature and rain intensity change (rain at about 7%/°C, the Clausius-Clapeyron rate).

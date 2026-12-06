@@ -24,6 +24,7 @@ INDEX_UNITS = {
     "kdd29": "degC-days/yr",    # extreme heat degree days above 29 C on Tmax
     "precip": "mm/yr",          # annual precipitation
     "dry_spell": "days",        # longest run of dry days in a year, averaged over years
+    "txx": "degC",              # hottest day of the year (annual max of daily max), averaged over years
 }
 
 
@@ -59,6 +60,7 @@ def compute_indices(t2m_k: xr.DataArray, prate: xr.DataArray) -> xr.Dataset:
         "cdd18": (tmean - 18.0).clip(min=0).sum("time") / n_years,
         "kdd29": (tmax - 29.0).clip(min=0).sum("time") / n_years,
         "precip": pr_mm.sum("time") / n_years,
+        "txx": tmax.max("time"),
     }
 
     # Longest dry spell per calendar-length year block, then average.

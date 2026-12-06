@@ -79,3 +79,18 @@ def test_build_site(tmp_path, monkeypatch):
     from PIL import Image
     assert Image.open(out / "fields.png").size == (8, 16)
     assert Image.open(out / "frames_base.png").size == (8, 53 * 4)
+
+
+def test_gev_recovers_known_return_level():
+    from scipy.stats import genextreme
+    from emustress.extremes import gev_lmom, return_level, return_period
+    rng = np.random.default_rng(1)
+    # scipy's c equals Hosking's k
+    x = genextreme.rvs(0.1, loc=40, scale=1.5, size=(2000, 3), random_state=rng)
+    p = gev_lmom(x)
+    rl = return_level(p, 50)
+    truth = genextreme.ppf(1 - 1 / 50, 0.1, loc=40, scale=1.5)
+    assert np.allclose(rl, truth, atol=0.35)
+    assert np.allclose(return_period(p, rl), 50, rtol=0.05)
+    shifted = gev_lmom(x + 2.0)
+    assert (return_period(shifted, rl) < 15).all()
