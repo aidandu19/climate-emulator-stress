@@ -1,0 +1,4 @@
+__pycache__/
+*.nc
+*.tar
+runs/

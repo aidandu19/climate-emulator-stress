@@ -1,0 +1,52 @@
+# Hazard-to-NOI sensitivities by asset type.
+# Every number here is an explicit, editable assumption. They are deliberately
+# simple, first-order and sourced where a public anchor exists; the point of the
+# project is the pipeline and the delta method, not a proprietary damage curve.
+#
+# Convention: loss.py returns dNOI / NOI (a fraction). With a constant cap rate,
+# dValue / Value == dNOI / NOI, so this is also the NAV impact.
+
+data_centre:
+  margin: 0.45                 # NOI / revenue, listed DC operators ~40-50%
+  energy_share_of_revenue: 0.25
+  cooling_share_of_energy: 0.30   # PUE ~1.4 => ~30% of facility energy is overhead, mostly cooling
+  weather_sensitive_share: 0.5    # half of cooling load scales with outdoor heat
+  cdd_floor: 300               # stops cold sites showing huge % moves from tiny bases
+  sla_cost_per_hot_day: 0.0005    # revenue share at risk per extra day > 35 C (derates, SLA credits)
+
+solar_pv:
+  margin: 0.80
+  temp_coeff_per_degC: -0.004  # crystalline-Si power temperature coefficient, ~-0.4%/C (datasheet norm)
+
+farmland:
+  margin: 0.35
+  yield_per_kdd: -0.003        # yield change per extra degree-day above 29 C
+                               # anchored on Schlenker & Roberts (2009, PNAS) nonlinearity, softened for mixed crops
+  yield_per_dry_day: -0.004    # per extra day added to the longest dry spell
+  floor: -0.60
+
+hydro:
+  margin: 0.65
+  runoff_elasticity_to_precip: 2.0   # runoff moves ~1.5-2.5x precipitation (Sankarasubramanian et al. 2001)
+  generation_per_degC: -0.015        # extra evaporation and earlier melt per C of warming
+
+logistics:
+  margin: 0.70
+  opex_share_of_revenue: 0.30
+  energy_share_of_opex: 0.15
+  weather_sensitive_share: 0.6
+  cdd_floor: 300
+  tenant_heat_cost_per_hot_day: 0.0003   # rent pressure from tenant labour losses (ILO heat-stress estimates)
+
+residential:
+  margin: 0.55
+  opex_share_of_revenue: 0.45
+  energy_share_of_opex: 0.20
+  weather_sensitive_share: 0.5
+  cdd_floor: 300
+  insurance_creep_per_hot_day: 0.0002
+
+water_utility:
+  margin: 0.45
+  volume_elasticity_to_precip: 1.2   # sales volume and raw-water cost vs rainfall
+  cost_per_dry_day: -0.003

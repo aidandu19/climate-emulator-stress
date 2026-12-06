@@ -1,0 +1,37 @@
+id,name,asset_type,city,country,lat,lon,value_musd,noi_musd
+DC01,Northern Virginia hyperscale campus,data_centre,Ashburn,US,39.04,-77.49,420,29
+DC02,Phoenix colocation hall,data_centre,Phoenix,US,33.45,-112.07,260,18
+DC03,Dallas edge facility,data_centre,Dallas,US,32.78,-96.80,150,10.5
+DC04,Frankfurt interconnect hub,data_centre,Frankfurt,DE,50.11,8.68,310,20
+DC05,Johannesburg Isando campus,data_centre,Johannesburg,ZA,-26.14,28.20,140,11
+DC06,Singapore Jurong data hall,data_centre,Singapore,SG,1.33,103.70,280,19
+DC07,Madrid Alcobendas facility,data_centre,Madrid,ES,40.54,-3.64,170,11.5
+DC08,Mumbai Navi campus,data_centre,Mumbai,IN,19.03,73.03,190,15
+PV01,Mojave utility-scale solar,solar_pv,Kern County,US,35.05,-117.95,230,19
+PV02,West Texas solar farm,solar_pv,Pecos,US,31.42,-103.49,180,15
+PV03,Northern Cape solar park,solar_pv,Upington,ZA,-28.45,21.25,160,14.5
+PV04,Andalusia solar portfolio,solar_pv,Seville,ES,37.39,-5.98,140,11.5
+PV05,Rajasthan solar park,solar_pv,Bhadla,IN,27.53,71.92,120,11
+PV06,Atacama solar plant,solar_pv,Antofagasta,CL,-23.65,-70.40,150,13
+PV07,Queensland solar farm,solar_pv,Darling Downs,AU,-27.50,151.00,110,9
+AG01,Central Valley almond orchards,farmland,Fresno,US,36.74,-119.79,95,5.2
+AG02,Iowa row-crop farmland,farmland,Ames,US,42.03,-93.62,80,3.2
+AG03,Western Cape vineyards,farmland,Stellenbosch,ZA,-33.93,18.86,45,2.6
+AG04,Mato Grosso soy farmland,farmland,Sorriso,BR,-12.55,-55.71,110,7.5
+AG05,New South Wales grain farmland,farmland,Moree,AU,-29.47,149.85,60,3.3
+AG06,Free State maize farmland,farmland,Bothaville,ZA,-27.39,26.62,35,2.3
+HY01,Columbia River run-of-river hydro,hydro,The Dalles,US,45.60,-121.18,260,19
+HY02,Zambezi hydro stake,hydro,Kariba,ZW,-16.52,28.80,150,13
+HY03,Alpine pumped-storage share,hydro,Valais,CH,46.20,7.50,210,13.5
+HY04,Southern Brazil hydro,hydro,Foz do Iguacu,BR,-25.43,-54.59,190,15
+LG01,Inland Empire logistics park,logistics,Ontario CA,US,34.06,-117.65,240,13
+LG02,Atlanta distribution centre,logistics,Atlanta,US,33.75,-84.39,130,7.5
+LG03,Rotterdam port warehousing,logistics,Rotterdam,NL,51.92,4.48,160,8.5
+LG04,Durban port logistics,logistics,Durban,ZA,-29.86,31.02,70,5.6
+LG05,Dubai Jebel Ali logistics,logistics,Dubai,AE,25.01,55.06,140,9.8
+RE01,Miami multifamily,residential,Miami,US,25.76,-80.19,210,10.5
+RE02,Houston multifamily,residential,Houston,US,29.76,-95.37,150,8.2
+RE03,Cape Town residential,residential,Cape Town,ZA,-33.92,18.42,60,3.9
+RE04,London build-to-rent,residential,London,GB,51.51,-0.13,280,11.5
+RE05,New York office-to-resi conversion,residential,New York,US,40.71,-74.01,330,15
+WU01,Gauteng water concession,water_utility,Pretoria,ZA,-25.75,28.19,85,7.2
