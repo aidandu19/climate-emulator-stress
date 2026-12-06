@@ -58,3 +58,23 @@ def test_portfolio_runs_end_to_end():
     df = portfolio_impact(pf, b, w)
     assert len(df) == len(pf) * 2
     assert df.noi_pct.between(-1, 1).all()
+
+
+def test_build_site(tmp_path, monkeypatch):
+    from emustress import build_site
+    red = tmp_path / "red"
+    red.mkdir()
+    for s, dT in [("base", 0), ("plus1", 1), ("plus2", 2)]:
+        compute_indices(*synth(dT=dT)).to_netcdf(red / f"hazards_{s}.nc")
+        np.savez(red / f"frames_{s}.npz", t2m=np.zeros((365, 4, 8), "uint8"),
+                 lat=np.linspace(-60, 60, 4), lon=np.linspace(0, 315, 8), tmin=-40, tmax=45)
+    out = tmp_path / "site"
+    monkeypatch.setattr(sys, "argv", ["x", str(red), "--portfolio",
+                        str(ROOT / "portfolio/sample_portfolio.csv"), "--out", str(out)])
+    build_site.main()
+    import json
+    r = json.loads((out / "results.json").read_text())
+    assert set(r["scenarios"]) == {"plus1", "plus2"}
+    assert r["scenarios"]["plus2"]["nav_total_med"] < r["scenarios"]["plus1"]["nav_total_med"]
+    assert (out / "fields.bin").stat().st_size == 4 * 4 * 8
+    assert (out / "frames_base.bin").stat().st_size == 53 * 4 * 8
