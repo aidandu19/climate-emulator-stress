@@ -3,229 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emulated heat, real assets</title>
+<title>Heat and value</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: graphics desk. Clinical, numbers first, caveats in plain sight.
-   IDEA: a weather-service globe console: the planet is the chart.
-   PICTURE: a spinning globe painted by a 450M-parameter climate emulator, asset spikes sized by value lost.
-   COLOUR and TYPE: deep ocean night #071a22 ground, heat ramp to coral #ff6f59, lime-white #e6f5c8 labels; Inter Tight + Inter.
-   LAYOUT: finding across the top, globe and controls, ranked asset table, field maps, method and assumptions. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f8f7,#071a22);--panel:light-dark(#ffffff,#0c2630);--ink:light-dark(#0f1d24,#e8f1ee);--mute:light-dark(#4f6168,#9fb4b6);--line:light-dark(#d6e0e0,#1d3d48);--hot:#ff6f59;--lime:#e6f5c8;--deep:#00463c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: a weather-service console run by an investment desk. Calm, numeric, nothing decorative.
+   IDEA: the planet is the chart. One dial, global warming, moves everything on the page.
+   PICTURE: a lit globe painted with 44 years of real weather, asset spikes growing as you turn the dial.
+   COLOUR and TYPE: night ocean #06141a, panels #0b222b, heat ramp to coral #ff6f59, teal #6fd3c4 for gains; Inter Tight + Inter.
+   LAYOUT: console header, globe + dial hero, sector bars, ranked assets with drivers, four maps, model ladder, method. */
+:root{color-scheme:dark;--bg:#06141a;--panel:#0b222b;--panel2:#0f2a34;--line:#1b3a45;--ink:#e8f1ee;--mute:#8fa6a9;--hot:#ff6f59;--gain:#6fd3c4;--lime:#e6f5c8}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(22px,2.6vw,30px)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.top{background:#071a22;color:#e8f1ee}.top .mute{color:#9fb4b6}
-.mute{color:var(--mute)}.small{font-size:13px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
-.fig1{border-top:1px solid #1d3d48;padding-top:10px}.fig1 b{display:block;font:700 clamp(20px,2.2vw,28px)/1.15 "Inter Tight",sans-serif}
-.globe{position:relative;aspect-ratio:1;max-width:640px;width:100%;margin-inline:auto;touch-action:none}.globe canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-.legend{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}.ramp{height:10px;flex:1;min-width:120px;border-radius:5px}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c5562;background:transparent;color:inherit;cursor:pointer}
-button[aria-pressed=true]{background:var(--lime);color:#071a22;border-color:var(--lime)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(28px,3.4vw,44px)}h2{font-size:clamp(22px,2.4vw,30px)}h3{font-size:18px;font-weight:600}
+p{margin:0 0 1em}.mute{color:var(--mute)}.small{font-size:13px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+header.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+header.bar b{font-family:"Inter Tight",sans-serif;font-size:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--mute);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gain);box-shadow:0 0 10px var(--gain)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(20px,3vw,40px)}
+.big{font:700 clamp(54px,7vw,92px)/1 "Inter Tight",sans-serif;color:var(--hot);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fig span{display:block;font-size:13px;color:var(--mute)}.fig b{display:block;font:600 clamp(16px,1.6vw,20px)/1.25 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.dial{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.dial label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}
+.dial output{font:700 26px "Inter Tight",sans-serif;color:var(--hot);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:44px;margin:4px 0 0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#2c808c,#e6f5c8 45%,#ffc45c 70%,#ff6f59 88%,#96142a)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#2c808c,#e6f5c8 45%,#ffc45c 70%,#ff6f59 88%,#96142a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--hot);box-shadow:0 2px 10px #0008}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--hot)}
+input[type=range]:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:8px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.globe-wrap{position:relative}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:720px;margin-inline:auto;touch-action:none}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.globe canvas:active{cursor:grabbing}
+.tip{position:absolute;pointer-events:none;background:#06141aee;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:230px;transform:translate(12px,-50%);display:none;z-index:2}
+.tip b{display:block;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--lime);color:#06141a;border-color:var(--lime)}
 button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-.light button{border-color:var(--line)}.light button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font-weight:600;font-size:13px;color:var(--mute)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.sel{background:color-mix(in srgb,var(--hot) 12%,transparent)}tbody tr{cursor:pointer}
-.spread{position:relative;height:18px;min-width:140px}.spread i{position:absolute;top:8px;height:2px;background:var(--mute)}.spread b{position:absolute;top:3px;width:3px;height:12px;background:var(--hot);border-radius:1px}.spread .z{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.map{width:100%;aspect-ratio:2;image-rendering:pixelated;border-radius:6px;background:#0b2a35}
-.drv{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}.drv .bar{height:12px;background:var(--hot);border-radius:3px}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);max-width:520px;margin:8px auto 0}.ramp{height:8px;flex:1;min-width:80px;border-radius:4px}
+.legend span{white-space:nowrap}
+.sectors{display:grid;gap:8px}
+.sec{display:grid;grid-template-columns:8.5em minmax(0,1fr) 8em;gap:10px;align-items:center;font-size:14px}
+.sec .track{height:14px;background:var(--panel2);border-radius:4px;position:relative;overflow:hidden}
+.sec .fill{position:absolute;top:0;bottom:0;left:0;background:var(--hot);border-radius:4px;transition:width .25s}
+.sec .fill.g{background:var(--gain)}
+.sec .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-weight:500;font-size:13px;color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tbl tbody tr{cursor:pointer}#tbl tbody tr:hover{background:var(--panel)}tr.sel{background:#ff6f5922!important}
+.neg{color:var(--hot)}.pos{color:var(--gain)}
+.spread{position:relative;height:16px;min-width:110px}.spread i{position:absolute;top:7px;height:2px;background:#3d5a63}.spread b{position:absolute;top:2px;width:2px;height:12px;background:var(--hot);opacity:.85}.spread .z{position:absolute;top:0;bottom:0;width:1px;background:var(--mute);opacity:.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+@media(min-width:901px){.sticky{position:sticky;top:16px}}
+.drv{display:grid;grid-template-columns:10em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:7px 0}.drv .bar{height:10px;border-radius:3px}
 .drv .n{text-align:right;font-variant-numeric:tabular-nums}
-details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-#status{font-size:14px}
-@media(max-width:900px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:reduce){.globe canvas{cursor:default}}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.map canvas{width:100%;aspect-ratio:2;display:block;border-radius:8px;background:#0e2c38}
+.map h3{margin:0 0 6px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rung{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.rung.here{border-color:var(--gain);box-shadow:0 0 0 1px var(--gain) inset}
+.rung .tag{font-size:13px;color:var(--mute)}.rung.here .tag{color:var(--gain)}
+.rung dl{margin:0;font-size:14px;display:grid;gap:6px}.rung dt{color:var(--mute);font-size:13px}.rung dd{margin:0}
+.cost{display:flex;gap:3px;align-items:end;height:22px}.cost i{width:8px;background:var(--hot);border-radius:2px;opacity:.9}
+details{border-top:1px solid var(--line);margin-top:4px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+#status{font-size:14px;color:var(--mute);min-height:1.4em}
+footer{padding:28px 0 48px;color:var(--mute);font-size:13px}
+@media(max-width:1000px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.hero .globe-wrap{order:-1}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs .fig:last-child{grid-column:1/-1}.maps,.ladder{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:7em minmax(0,1fr) 7em;font-size:13px}
+ table{font-size:13px}.hide-s{display:none}.drv{grid-template-columns:8em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){.sec .fill{transition:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<section class="band top"><div class="wrap hero">
+<header class="bar"><b>Heat and value</b><span class="chip"><span class="dot"></span><span id="chip">Loading 44 years of weather…</span></span></header>
+
+<main>
+<section class="wrap hero">
   <div>
-    <p class="mute small" id="kicker">Climate emulator stress test of an illustrative real-asset portfolio</p>
-    <h1 id="headline">Warmer oceans, thinner margins</h1>
-    <p id="lede" class="mute">Loading emulator output…</p>
+    <p class="mute small">Climate stress test of an illustrative $6.1bn real-asset portfolio</p>
+    <h1 id="headline">How much value does extra warming take off a real-asset book?</h1>
+    <div class="big" id="big" aria-live="polite">$0m</div>
+    <p class="mute" id="bigsub">of portfolio value lost</p>
     <div class="figs" id="figs"></div>
-    <div class="ctl" role="group" aria-label="Scenario">
-      <button id="s-plus1" aria-pressed="false">+1 °C warmer</button>
-      <button id="s-plus2" aria-pressed="true">+2 °C warmer</button>
+    <div class="dial">
+      <label for="dg">Extra global warming beyond today <output id="dgout">+2.0 °C</output></label>
+      <input id="dg" type="range" min="0" max="2" step="0.05" value="2" aria-describedby="dgnote">
+      <div class="ticks"><span>Today</span><span>+1 °C</span><span>+2 °C</span></div>
+      <p class="small mute" id="dgnote" style="margin:6px 0 0">Today is about 1.2 °C above pre-industrial, so +2 °C here is roughly a 3 °C world. Values between the computed +1 and +2 °C runs are interpolated.</p>
     </div>
-    <div class="ctl" role="group" aria-label="Globe layer">
-      <button id="g-base" aria-pressed="false">2022 as observed</button>
-      <button id="g-top" aria-pressed="false">2022, 2 °C warmer</button>
-      <button id="g-delta" aria-pressed="true">Hot-day change</button>
+    <p id="status"></p>
+  </div>
+  <div class="globe-wrap">
+    <div class="globe" id="globe" aria-label="Globe of real weather with asset value at risk"><div class="tip" id="tip"></div></div>
+    <div class="seg" role="group" aria-label="Globe layer">
+      <button id="g-delta" aria-pressed="true">Extra hot days</button>
+      <button id="g-base" aria-pressed="false">2022 as it happened</button>
+      <button id="g-top" aria-pressed="false">2022, warmer</button>
     </div>
     <div class="legend"><span id="lg-lo"></span><div class="ramp" id="ramp"></div><span id="lg-hi"></span></div>
-    <p class="mute small" id="status"></p>
   </div>
-  <div class="globe" id="globe" aria-label="Globe of emulated temperature with asset losses"></div>
+</section>
+
+<section class="band"><div class="wrap grid2">
+  <div>
+    <h2>Two sectors carry most of the loss</h2>
+    <p class="mute">Share of each sector's value lost at the warming on the dial.</p>
+    <div class="sectors" id="sectors"></div>
+  </div>
+  <div class="card">
+    <h3>How to read this</h3>
+    <p class="mute small" style="margin:0">We took real global weather for 1979 to 2022 and measured how each place has changed per degree of global warming. Then we replayed each year from 2013 to 2022 in a hotter world and turned the extra heat and changed rain into costs and revenue at each asset. Ten replayed years give ten answers, so every number has a range. Drag the globe, hover a spike, or pick an asset below.</p>
+  </div>
 </div></section>
 
-<section class="band light"><div class="wrap">
-  <h2 id="t-assets">Where the value goes</h2>
-  <p class="mute">Each row is one asset. Each red tick is one replayed year (2013 to 2022). A tight cluster means the result holds whatever the weather did that year; a wide one means it depends on luck. Select a row to see what drives it.</p>
+<section class="band"><div class="wrap">
+  <h2>Every asset, ranked</h2>
+  <p class="mute">The ticks are the ten replayed years. Tight ticks mean the answer holds whatever the weather did; wide ticks mean it depends on the year. Select a row to spin the globe to it.</p>
   <div class="grid2">
-    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Asset</th><th>Type</th><th class="n">Value $m</th><th class="n">NAV impact</th><th>Spread across years</th></tr></thead><tbody></tbody></table></div>
-    <div class="card" id="detail"><p class="mute">Select an asset.</p></div>
+    <div class="scroll"><table id="tbl"><thead><tr><th>Asset</th><th class="hide-s">Sector</th><th class="n hide-s">Value</th><th class="n">Impact</th><th class="hide-s">Range across years</th></tr></thead><tbody></tbody></table></div>
+    <div class="card sticky" id="detail"></div>
   </div>
 </div></section>
 
-<section class="band light"><div class="wrap">
-  <h2>What the emulator changed, everywhere</h2>
-  <p class="mute">Median change across the ten replayed years when the world is 2 °C warmer than today. Pick a field.</p>
-  <div class="ctl" role="group" aria-label="Field" id="fbtns"></div>
-  <canvas class="map" id="map" width="360" height="180"></canvas>
-  <div class="legend"><span id="ml-lo"></span><div class="ramp" id="mramp"></div><span id="ml-hi"></span></div>
+<section class="band"><div class="wrap">
+  <h2>What changes, everywhere</h2>
+  <p class="mute">Median change across the ten replayed years at the warming on the dial.</p>
+  <div class="maps" id="maps"></div>
 </div></section>
 
-<section class="band light"><div class="wrap grid2">
+<section class="band"><div class="wrap">
+  <h2>Four ways to model a warmer world, and why this one</h2>
+  <p class="mute">From full physics to pure statistics. Each step down the ladder trades physical detail for speed and transparency. This page uses the fourth; the code for the third is built and ready.</p>
+  <div class="ladder" id="ladder"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
   <div>
     <h2>How it was made</h2>
     <p id="method"></p>
-    <p>Losses come only from the difference between the same real year as it happened and as it would play out warmer, so quirks of the data cancel out. That is the delta method, and it is why the change matters more than the absolute temperatures on the globe.</p>
-    <p class="mute small">This is a sensitivity experiment, not a forecast: real 2013-2022 weather shifted by each place's own warming pattern. Today is roughly 1.2 °C above pre-industrial, so +2 °C here is roughly a 3 °C world. The portfolio is illustrative, built for the demo. Damage sensitivities are first-order public anchors and editable below.</p>
+    <p>Losses come only from the difference between a real year as it happened and the same year played warmer, so quirks in the data cancel out. Rain trends are noisy, so rain patterns are smoothed over about 10° and capped at 7% per degree.</p>
+    <p class="mute small">A sensitivity test, not a forecast. The portfolio is illustrative and the damage assumptions are first-order public anchors, all listed here.</p>
   </div>
   <div class="card">
-    <h2>Assumptions</h2>
-    <div class="scroll"><table id="ptbl"><thead><tr><th>Asset type</th><th>Parameter</th><th class="n">Value</th></tr></thead><tbody></tbody></table></div>
+    <details><summary>All assumptions</summary><div class="scroll"><table id="ptbl"><thead><tr><th>Sector</th><th>Parameter</th><th class="n">Value</th></tr></thead><tbody></tbody></table></div></details>
   </div>
 </div></section>
+</main>
+<footer class="wrap">Data: ERA5 reanalysis (ECMWF, Copernicus) via WeatherBench 2. Built by Aidan du Preez.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPE={data_centre:'Data centre',solar_pv:'Solar PV',farmland:'Farmland',hydro:'Hydro',logistics:'Logistics',residential:'Residential',water_utility:'Water utility'};
-const pct=x=>(x>0?'+':'')+(x*100).toFixed(1)+'%';
-const usd=x=>(x<0?'−$':'+$')+Math.abs(x).toFixed(1)+'m';
-// heat ramp: deep teal -> lime-white -> amber -> coral -> dark red
-const STOPS=[[0,[8,48,68]],[.3,[44,128,140]],[.5,[230,245,200]],[.7,[255,196,92]],[.85,[255,111,89]],[1,[150,20,40]]];
-const DIV=[[0,[33,102,172]],[.5,[240,240,235]],[1,[200,40,40]]];
-function ramp(stops,t){t=Math.max(0,Math.min(1,t));for(let i=1;i<stops.length;i++){if(t<=stops[i][0]){const[a,c]=stops[i-1],[b,d]=stops[i],f=(t-a)/(b-a);return c.map((v,k)=>Math.round(v+(d[k]-v)*f))}}return stops.at(-1)[1]}
-const css=stops=>'linear-gradient(90deg,'+stops.map(([t,c])=>`rgb(${c}) ${t*100}%`).join(',')+')';
-let R,fields,land,frames={},scen='plus2',layer='delta',sel=null,field='dhot';
+const TYPE={farmland:['Farmland','#e0a458'],hydro:['Hydro','#4fa3d1'],data_centre:['Data centres','#b892ff'],residential:['Residential','#f2d16b'],logistics:['Logistics','#9ad17a'],solar_pv:['Solar','#ffd23f'],water_utility:['Water utility','#6fd3c4']};
+const pct=x=>(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(1)+'%';
+const usd=x=>(x<-.5?'−$':'+$')+Math.abs(x).toFixed(0)+'m';
+const STOPS=[[0,[8,48,68]],[.3,[44,128,140]],[.5,[230,245,200]],[.7,[255,196,92]],[.85,[255,111,89]],[1,[150,20,42]]];
+const DIV=[[0,[45,120,200]],[.5,[235,238,232]],[1,[214,64,52]]];
+function ramp(st,t){t=t<0?0:t>1?1:t;for(let i=1;i<st.length;i++)if(t<=st[i][0]){const[a,c]=st[i-1],[b,d]=st[i],f=(t-a)/(b-a);return[c[0]+(d[0]-c[0])*f,c[1]+(d[1]-c[1])*f,c[2]+(d[2]-c[2])*f]}return st.at(-1)[1]}
+const css=st=>'linear-gradient(90deg,'+st.map(([t,c])=>`rgb(${c.map(Math.round)}) ${t*100}%`).join(',')+')';
+let R,fields,frames={},dg=2,layer='delta',sel=null,ASSETS=[];
 
-async function getBin(u){const r=await fetch(u);if(!r.ok)throw new Error(u);const bm=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);const d=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];return o}
+async function getGrid(u){const r=await fetch(u);if(!r.ok)throw new Error(u);const bm=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
+  const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);
+  const d=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];return o}
+/* bilinear sample of an (h,w) uint8 grid: rows run lat0..lat1, columns eastward from lon0 */
+function sampler(g,h,w,src,off){const dl=(g.lat1-g.lat0)/(h-1);
+  return(lat,lon)=>{let fi=(lat-g.lat0)/dl;fi=fi<0?0:fi>h-1?h-1:fi;const fj=((lon-g.lon0)%360+360)%360/360*w;
+    const i0=fi|0,i1=Math.min(h-1,i0+1),j0=(fj|0)%w,j1=(j0+1)%w,a=fi-(fi|0),b=fj-(fj|0),r0=off+i0*w,r1=off+i1*w;
+    return(src[r0+j0]*(1-b)+src[r0+j1]*b)*(1-a)+(src[r1+j0]*(1-b)+src[r1+j1]*b)*a}}
+let landAt=()=>255;
+
+/* ---------- values along the dial: linear 0 -> +1 -> +2 between computed runs ---------- */
+function prep(){const s1=R.scenarios.plus1.assets,s2=R.scenarios.plus2.assets;
+  ASSETS=R.assets.map(a=>{const x1=s1.find(r=>r.id===a.id),x2=s2.find(r=>r.id===a.id);return{...a,n1:x1.noi_med,n2:x2.noi_med,m1:x1.members,m2:x2.members,x2}})}
+const lerp=(v1,v2)=>dg<=1?v1*dg:v1+(v2-v1)*(dg-1);
+const noiAt=a=>lerp(a.n1,a.n2),navAt=a=>noiAt(a)*a.value_musd,memAt=a=>a.m2.map((v,i)=>lerp(a.m1[i],v));
+
 async function load(){
   $('status').textContent='Loading results…';
-  R=await (await fetch('data/results.json')).json();
-  fields=await getBin('data/fields.png');
-  if(R.land)land=await getBin('data/land.png');
-  for(const k of Object.keys(R.frames)){$('status').textContent='Loading globe frames ('+k+')…';frames[k]=await getBin('data/frames_'+k+'.png')}
-  $('status').textContent='';
-  render();initGlobe();drawMap();params();
+  R=await (await fetch('data/results.json')).json();prep();
+  fields=await getGrid('data/fields.png');
+  if(R.land){const land=await getGrid('data/land.png'),[h,w]=R.land.shape,s=sampler(R.land,h,w,land,0);landAt=(la,lo)=>s(la,lo)}
+  for(const k of Object.keys(R.frames)){$('status').textContent='Loading a year of global weather…';frames[k]=await getGrid('data/frames_'+k+'.png')}
+  $('status').textContent='';$('chip').textContent='ERA5 1979-2022 · '+R.assets.length+' assets · runs on a laptop';
+  params();ladder();buildMaps();initGlobe();update();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t0=performance.now();let lastDraw=0;
+    const run=t=>{const f=Math.min(1,(t-t0)/2800);dg=Math.round(2*(1-Math.pow(1-f,3))*20)/20;$('dg').value=dg;
+      if(t-lastDraw>120||f===1){lastDraw=t;update(f<1)}if(f<1)requestAnimationFrame(run)};dg=0;update();requestAnimationFrame(run)}
 }
 
-function render(){
-  const S=R.scenarios[scen];if(!S)return;
-  const tv=R.assets.reduce((a,b)=>a+b.value_musd,0),nav=S.nav_total_med,m=S.nav_total_members;
-  const worst=[...S.assets].sort((a,b)=>a.nav_med-b.nav_med)[0],wa=R.assets.find(a=>a.id===worst.id);
-  const lbl=scen==='plus2'?'+2 °C':'+1 °C';
-  $('headline').textContent=`${lbl} more global warming takes ${usd(nav).replace('−','')} off a $${(tv/1000).toFixed(1)}bn real-asset book`;
-  $('lede').textContent=`We learned how 44 years of real global weather shifted with each degree of warming, then replayed every year from 2013 to 2022 in a hotter world. The extra heat and changed rainfall were turned into operating costs and revenue at ${R.assets.length} assets.`;
-  $('figs').innerHTML=[
-    ['Portfolio NAV impact',pct(nav/tv)],
-    ['Range across replayed years','−$'+Math.abs(Math.max(...m)).toFixed(0)+'m to −$'+Math.abs(Math.min(...m)).toFixed(0)+'m'],
-    ['Hardest hit: '+esc(wa.name),pct(worst.noi_med)],
-  ].map(([k,v])=>`<div class="fig1"><span class="mute small">${k}</span><b>${v}</b></div>`).join('');
-  for(const s of['plus1','plus2'])$('s-'+s).setAttribute('aria-pressed',s===scen);
-  const rows=[...S.assets].sort((a,b)=>a.nav_med-b.nav_med);
-  const lo=Math.min(...rows.flatMap(r=>r.members),0),hi=Math.max(...rows.flatMap(r=>r.members),0),X=v=>((v-lo)/(hi-lo||1)*100).toFixed(2)+'%';
-  $('tbl').tBodies[0].innerHTML=rows.map(r=>{const a=R.assets.find(x=>x.id===r.id);
-    return `<tr data-id="${esc(r.id)}" class="${r.id===sel?'sel':''}"><td>${esc(a.name)}<div class="mute small">${esc(a.city)}, ${esc(a.country)}</div></td><td>${TYPE[a.asset_type]||esc(a.asset_type)}</td><td class="n">${a.value_musd.toFixed(0)}</td><td class="n">${pct(r.noi_med)}<div class="mute small">${usd(r.nav_med)}</div></td><td><div class="spread"><span class="z" style="left:${X(0)}"></span><i style="left:${X(r.noi_lo)};width:calc(${X(r.noi_hi)} - ${X(r.noi_lo)})"></i>${r.members.map(v=>`<b style="left:${X(v)}"></b>`).join('')}</div></td></tr>`}).join('');
-  detail();updateSpikes();
+/* ---------- numbers, sectors, table, detail ---------- */
+let mapTimer=0;
+function update(light){
+  $('dgout').textContent=(dg>0?'+':'')+dg.toFixed(1)+' °C';
+  const tv=ASSETS.reduce((a,b)=>a+b.value_musd,0);
+  const mem=ASSETS[0].m2.map((_,i)=>ASSETS.reduce((s,a)=>s+memAt(a)[i]*a.value_musd,0)),srt=[...mem].sort((a,b)=>a-b),nav=(srt[(srt.length-1)>>1]+srt[srt.length>>1])/2;
+  $('big').textContent=(nav<-.5?'−':'')+'$'+Math.abs(nav).toFixed(0)+'m';
+  $('bigsub').textContent=dg===0?'Drag the dial to warm the world':`lost from a $${(tv/1000).toFixed(1)}bn book: ${pct(nav/tv)} of its value`;
+  $('headline').textContent=dg===0?'How much value does extra warming take off a real-asset book?':`${dg.toFixed(1)} °C more warming takes ${Math.abs(nav/tv*100).toFixed(1)}% off this portfolio`;
+  const ord=[...ASSETS].sort((a,b)=>noiAt(a)-noiAt(b)),worst=ord[0],best=ord.at(-1);
+  $('figs').innerHTML=[['Range across years',dg?'$'+Math.abs(Math.max(...mem)).toFixed(0)+'m to $'+Math.abs(Math.min(...mem)).toFixed(0)+'m':'none'],
+    ['Hardest hit',dg?esc(worst.city)+' '+pct(noiAt(worst)):'none'],['Biggest winner',dg?esc(best.city)+' '+pct(noiAt(best)):'none']]
+    .map(([k,v])=>`<div class="fig"><span>${k}</span><b>${v}</b></div>`).join('');
+  const by={};for(const a of ASSETS){const s=by[a.asset_type]??={v:0,n:0};s.v+=a.value_musd;s.n+=navAt(a)}
+  $('sectors').innerHTML=Object.entries(by).sort((a,b)=>a[1].n/a[1].v-b[1].n/b[1].v).map(([t,s])=>{const f=s.n/s.v,w=Math.min(100,Math.abs(f)/.4*100);
+    return `<div class="sec"><span><span class="sw" style="background:${TYPE[t][1]}"></span>${TYPE[t][0]}</span><div class="track"><div class="fill${f>0?' g':''}" style="width:${w.toFixed(1)}%"></div></div><span class="n ${f<0?'neg':'pos'}">${pct(f)} <span class="mute">${usd(s.n)}</span></span></div>`}).join('');
+  updateSpikes();
+  if(light)return;
+  const all=ASSETS.flatMap(memAt),lo=Math.min(-.05,...all),hi=Math.max(.05,...all),X=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+  $('tbl').tBodies[0].innerHTML=[...ASSETS].sort((a,b)=>navAt(a)-navAt(b)).map(a=>{const m=memAt(a),n=noiAt(a);
+    return `<tr data-id="${esc(a.id)}" class="${a.id===sel?'sel':''}"><td><span class="sw" style="background:${TYPE[a.asset_type][1]}"></span>${esc(a.name)}<div class="mute small">${esc(a.city)}, ${esc(a.country)}</div></td><td class="hide-s">${TYPE[a.asset_type][0]}</td><td class="n hide-s">$${a.value_musd.toFixed(0)}m</td><td class="n ${n<0?'neg':'pos'}">${pct(n)}<div class="mute small">${usd(navAt(a))}</div></td><td class="hide-s"><div class="spread"><span class="z" style="left:${X(0)}"></span><i style="left:${X(Math.min(...m))};width:calc(${X(Math.max(...m))} - ${X(Math.min(...m))})"></i>${m.map(v=>`<b style="left:${X(v)}"></b>`).join('')}</div></td></tr>`}).join('');
+  detail();
+  clearTimeout(mapTimer);mapTimer=setTimeout(()=>{if(layer==='delta')paintTexture();drawMaps()},60);
 }
 function detail(){
-  const S=R.scenarios[scen],r=S.assets.find(x=>x.id===sel);
-  if(!r){$('detail').innerHTML='<p class="mute">Select an asset to see its drivers.</p>';return}
-  const a=R.assets.find(x=>x.id===sel),d=Object.entries(r.drivers),mx=Math.max(...d.map(([,v])=>Math.abs(v)),1e-9);
-  const H=[['tmax_mean','Mean daily max','°C',1],['hot_days_35','Days above 35 °C','',0],['cdd18','Cooling degree days','',0],['kdd29','Extreme heat degree days','',0],['precip','Rainfall','mm',0],['dry_spell','Longest dry spell','days',0]];
-  $('detail').innerHTML=`<h2>${esc(a.name)}</h2><p class="mute">${TYPE[a.asset_type]} in ${esc(a.city)}. NAV impact ${pct(r.noi_med)} (${usd(r.nav_med)}), range ${pct(r.noi_hi)} to ${pct(r.noi_lo)} across years.</p>`+
-   d.map(([k,v])=>`<div class="drv"><span>${esc(k)}</span><div class="bar" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%;${v>0?'background:#2c8c7c':''}"></div><span class="n">${pct(v)}</span></div>`).join('')+
-   `<table style="margin-top:14px"><thead><tr><th>Emulated at this cell</th><th class="n">Today</th><th class="n">${scen==='plus2'?'+2 °C':'+1 °C'}</th></tr></thead><tbody>`+
-   H.map(([k,l,u,dp])=>`<tr><td>${l}${u?' ('+u+')':''}</td><td class="n">${(+r.h0[k]).toFixed(dp)}</td><td class="n">${(+r.h1[k]).toFixed(dp)}</td></tr>`).join('')+'</tbody></table>';
+  const a=ASSETS.find(x=>x.id===sel)??[...ASSETS].sort((a,b)=>navAt(a)-navAt(b))[0],r=a.x2,f=dg/2;
+  const d=Object.entries(r.drivers).map(([k,v])=>[k,v*f]),mx=Math.max(...d.map(([,v])=>Math.abs(v)),1e-9);
+  const H=[['tmax_mean','Average daily high','°C',1],['hot_days_35','Days above 35 °C','',0],['cdd18','Cooling demand (degree days)','',0],['kdd29','Crop-damaging heat (degree days)','',0],['precip','Rainfall','mm',0],['dry_spell','Longest dry spell','days',0]];
+  const v=k=>r.h0[k]+(r.h1[k]-r.h0[k])*f;
+  $('detail').innerHTML=`<p class="mute small" style="margin:0">${sel?'Selected':'Hardest hit'} · ${TYPE[a.asset_type][0]} · ${esc(a.city)}, ${esc(a.country)}</p><h3 style="font-size:22px;margin:.2em 0 .3em">${esc(a.name)}</h3>
+   <p style="margin:0 0 10px"><b class="${noiAt(a)<0?'neg':'pos'}" style="font:700 30px 'Inter Tight',sans-serif">${pct(noiAt(a))}</b> <span class="mute">${usd(navAt(a))} on $${a.value_musd}m</span></p>
+   <p class="mute small" style="margin:0 0 4px">What drives it</p>`+
+   d.map(([k,v])=>`<div class="drv"><span>${esc(k[0].toUpperCase()+k.slice(1))}</span><div class="bar" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%;background:${v<0?'var(--hot)':'var(--gain)'}"></div><span class="n">${pct(v)}</span></div>`).join('')+
+   `<table style="margin-top:12px"><thead><tr><th>Weather at this site</th><th class="n">Today</th><th class="n">+${dg.toFixed(1)} °C</th></tr></thead><tbody>`+
+   H.map(([k,l,u,dp])=>`<tr><td>${l}${u?' ('+u+')':''}</td><td class="n">${(+r.h0[k]).toFixed(dp)}</td><td class="n">${v(k).toFixed(dp)}</td></tr>`).join('')+'</tbody></table>';
 }
-$('tbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;sel=tr.dataset.id;render();focusAsset(sel)});
-for(const s of['plus1','plus2'])$('s-'+s).addEventListener('click',()=>{scen=s;render()});
+$('tbl').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)select(tr.dataset.id,true)});
+function select(id,scroll){sel=id;update();focusAsset(id,scroll)}
+$('dg').addEventListener('input',e=>{dg=+e.target.value;update()});
 
-/* ---------- field maps ---------- */
-const FL={dhot:['Extra days above 35 °C','',0],dtmax:['Change in mean daily max','°C',1],dcdd:['Extra cooling degree days','',0],dprecip:['Rainfall change','%',0]};
-$('fbtns').innerHTML=Object.entries(FL).map(([k,[l]])=>`<button data-f="${k}" aria-pressed="${k===field}">${l}</button>`).join('');
-$('fbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;field=b.dataset.f;for(const x of $('fbtns').children)x.setAttribute('aria-pressed',x===b);drawMap()});
-function fieldRGBA(name,W,H){const F=R.fields,m=F.maps[name],[h,w]=F.shape,src=fields.subarray(m.offset,m.offset+h*w),img=new Uint8ClampedArray(W*H*4);
-  const zero=(0-m.lo)/(m.hi-m.lo),div=m.kind==='pct';
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const lat=90-(y+.5)/H*180,lon=(x+.5)/W*360-180;
-    const i=gridI(lat,F,h),j=Math.round((((lon-F.lon0)%360+360)%360)/360*w)%w;
-    const t=src[i*w+j]/254;let c;
-    if(div)c=ramp(DIV,1-t);else{const u=(t-zero)/(1-zero);c=u<0?ramp(DIV,.5+u*.5):ramp(STOPS,.45+u*.55)}
-    const o=(y*W+x)*4;img.set(isLand(lat,lon)?c:[14,44,56],o);img[o+3]=255}
+/* ---------- maps ---------- */
+const FL=[['dhot','Extra days above 35 °C','days'],['dtmax','Warmer average daily high','°C'],['dcdd','Extra cooling demand','degree days'],['dprecip','Rainfall change','%']];
+function buildMaps(){$('maps').innerHTML=FL.map(([k,l])=>`<div class="map"><h3>${l}</h3><canvas id="m-${k}" width="720" height="360"></canvas><div class="legend" style="margin:6px 0 0;max-width:none"><span id="ml-${k}-lo"></span><div class="ramp" id="ml-${k}-r"></div><span id="ml-${k}-hi"></span></div></div>`).join('')}
+function fieldColour(name){const F=R.fields,m=F.maps[name],[h,w]=F.shape,s=sampler(F,h,w,fields,m.offset),f=dg/2;
+  return(lat,lon)=>{const val=(m.lo+s(lat,lon)/254*(m.hi-m.lo))*f;
+    if(m.kind==='pct')return ramp(DIV,.5-val/(2*Math.max(-m.lo,m.hi)));
+    return val<0?ramp(DIV,.5+val/(-m.lo)*.5):ramp(STOPS,.45+.55*val/m.hi)}}
+const OCEAN=[14,44,56];
+function paintEquirect(W,H,colour,out,ocean){const img=out||new Uint8ClampedArray(W*H*4);
+  for(let y=0;y<H;y++){const lat=90-(y+.5)/H*180;for(let x=0;x<W;x++){const lon=(x+.5)/W*360-180,o=(y*W+x)*4,L=landAt(lat,lon)/255;
+    let c=L>.5?colour(lat,lon):(ocean?ocean(lat,lon):OCEAN);
+    if(L>.38&&L<.62)c=[c[0]*.45+125,c[1]*.45+140,c[2]*.45+138];
+    img[o]=c[0];img[o+1]=c[1];img[o+2]=c[2];img[o+3]=255}}
   return img}
-const gridI=(lat,g,h)=>Math.max(0,Math.min(h-1,Math.round((lat-g.lat0)/(g.lat1-g.lat0)*(h-1))));
-function isLand(lat,lon){if(!land)return true;const[h,w]=R.land.shape,i=gridI(lat,R.land,h),j=Math.round((((lon-R.land.lon0)%360+360)%360)/360*w)%w;return land[Math.max(0,Math.min(h-1,i))*w+j]===1}
-function drawMap(){const c=$('map'),g=c.getContext('2d'),img=g.createImageData(360,180);img.data.set(fieldRGBA(field,360,180));g.putImageData(img,0,0);
-  const m=R.fields.maps[field],[l,u,dp]=FL[field],dr=m.kind==='pct';$('ml-lo').textContent=dr?'Wetter +'+m.hi+'%':m.lo.toFixed(dp)+u;$('ml-hi').textContent=dr?'Drier '+m.lo+'%':'+'+m.hi.toFixed(dp)+u;
-  $('mramp').style.background=m.kind==='pct'?css(DIV):css([[0,ramp(DIV,.5-(0-m.lo)/(m.hi-m.lo)*.5)],[(0-m.lo)/(m.hi-m.lo),[240,240,235]],[1,ramp(STOPS,1)]])}
+const legendRamp=m=>{const z=(0-m.lo)/(m.hi-m.lo);return css([[0,ramp(DIV,0)],[z,[235,238,232]],[z+(1-z)*.3,ramp(STOPS,.62)],[1,ramp(STOPS,1)]])};
+function drawMaps(){if(!R||!$('m-dhot'))return;for(const[k,,u]of FL){const c=$('m-'+k),g=c.getContext('2d'),im=g.createImageData(c.width,c.height);
+  im.data.set(paintEquirect(c.width,c.height,fieldColour(k)));g.putImageData(im,0,0);
+  const m=R.fields.maps[k],f=dg/2;
+  if(m.kind==='pct'){$('ml-'+k+'-lo').textContent='Wetter';$('ml-'+k+'-hi').textContent='Drier';$('ml-'+k+'-r').style.background=css(DIV)}
+  else{$('ml-'+k+'-lo').textContent=(m.lo*f).toFixed(0);$('ml-'+k+'-hi').textContent='+'+(m.hi*f).toFixed(k==='dtmax'?1:0)+' '+u;$('ml-'+k+'-r').style.background=legendRamp(m)}}}
 
-/* ---------- globe (canvas 2D orthographic, no WebGL) ---------- */
-let texCanvas=document.createElement('canvas'),texData=null,frameIdx=0,drag=null,rotY=1.2,rotX=.35,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TW=512,TH=256;texCanvas.width=TW;texCanvas.height=TH;
-let gc,gx,gimg,gS=0,view=null,spikeData=[];
-function paintTexture(){const g=texCanvas.getContext('2d'),img=g.createImageData(TW,TH);
-  if(layer==='delta'){img.data.set(fieldRGBA('dhot',TW,TH));$('lg-lo').textContent=R.fields.maps.dhot.lo+' days';$('lg-hi').textContent='+'+R.fields.maps.dhot.hi+' extra days above 35 °C';$('ramp').style.background=css([[0,ramp(DIV,.5-(0-R.fields.maps.dhot.lo)/(R.fields.maps.dhot.hi-R.fields.maps.dhot.lo)*.5)],[(0-R.fields.maps.dhot.lo)/(R.fields.maps.dhot.hi-R.fields.maps.dhot.lo),[240,240,235]],[1,ramp(STOPS,1)]])}
+/* ---------- globe: 2D canvas orthographic, lit, with spikes ---------- */
+const TW=1024,TH=512,tex=new Uint8ClampedArray(TW*TH*4);let texReady=false,frameIdx=0,drag=null,rotY=1.9,rotX=.42,moved=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gc,gx,gimg,gS=0,view=null,spikes=[],hover=null,stars=[],pts=[];
+function paintTexture(){
+  if(layer==='delta'){paintEquirect(TW,TH,fieldColour('dhot'),tex);const m=R.fields.maps.dhot,f=dg/2;
+    $('lg-lo').textContent=(m.lo*f).toFixed(0);$('lg-hi').textContent='+'+(m.hi*f).toFixed(0)+' days above 35 °C';$('ramp').style.background=legendRamp(m)}
   else{const key=layer==='base'?'base':Object.keys(R.frames).find(k=>k!=='base'),f=R.frames[key],buf=frames[key];
-    if(!buf){layer='delta';return paintTexture()}
-    const[n,h,w]=f.shape,off=(frameIdx%n)*h*w;
-    for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const lat=90-(y+.5)/TH*180,lon=(x+.5)/TW*360-180;
-      const i=gridI(lat,f,h),j=Math.round((((lon-f.lon0)%360+360)%360)/360*w)%w;
-      const q=buf[off+i*w+j]/255,T=f.tmin+q*(f.tmax-f.tmin),c=ramp(STOPS,(T+30)/75),o=(y*TW+x)*4;img.data.set(c,o);img.data[o+3]=255;
-      if(!isLand(lat,lon)){img.data[o]*=.6;img.data[o+1]*=.6;img.data[o+2]*=.7}}
-    $('lg-lo').textContent='−30 °C';$('lg-hi').textContent='45 °C daily mean, week '+(frameIdx%n+1)+' of 52';$('ramp').style.background=css(STOPS)}
-  texData=img.data}
+    if(!buf){layer='delta';return paintTexture()}const[n,h,w]=f.shape,s=sampler(f,h,w,buf,(frameIdx%n)*h*w);
+    const col=(la,lo)=>ramp(STOPS,(f.tmin+s(la,lo)/255*(f.tmax-f.tmin)+30)/75),sea=(la,lo)=>{const c=col(la,lo);return[c[0]*.42,c[1]*.5,c[2]*.62]};
+    paintEquirect(TW,TH,col,tex,sea);
+    const wk=frameIdx%n,mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Math.min(11,Math.floor(wk/4.35))];
+    $('lg-lo').textContent='−30 °C';$('lg-hi').textContent='45 °C · '+mon+' 2022'+(key==='base'?'':' +2 °C');$('ramp').style.background=css(STOPS)}
+  for(let la=-60;la<=60;la+=30){const y=Math.round((90-la)/180*TH);for(let x=0;x<TW;x+=3){const o=(y*TW+x)*4;tex[o]=tex[o]*.6+70;tex[o+1]=tex[o+1]*.6+85;tex[o+2]=tex[o+2]*.6+90}}
+  for(let lo=-180;lo<180;lo+=30){const x=Math.round((lo+180)/360*TW);for(let y=0;y<TH;y+=3){const o=(y*TW+x)*4;tex[o]=tex[o]*.6+70;tex[o+1]=tex[o+1]*.6+85;tex[o+2]=tex[o+2]*.6+90}}
+  texReady=true}
 function project(lat,lon,r){const p=lat*Math.PI/180,l=lon*Math.PI/180;let x=r*Math.cos(p)*Math.sin(l),y=r*Math.sin(p),z=r*Math.cos(p)*Math.cos(l);
-  const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);[x,z]=[x*cy+z*sy,-x*sy+z*cy];[y,z]=[y*cx-z*sx,y*sx+z*cx];return[x,y,z]}
-function sizeGlobe(){const el=$('globe'),css=el.clientWidth,dpr=Math.min(2,devicePixelRatio||1);gS=Math.round(Math.min(css,720)*dpr);
+  const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);[x,z]=[x*cy+z*sy,-x*sy+z*cy];return[x,y*cx-z*sx,y*sx+z*cx]}
+function sizeGlobe(){const el=$('globe'),dpr=Math.min(2,devicePixelRatio||1);gS=Math.round(Math.min(el.clientWidth,720)*dpr);if(!gS)return;
   gc.width=gc.height=gS;gx=gc.getContext('2d');gimg=gx.createImageData(gS,gS);
-  // precompute the view-space unit vector of every pixel inside the disc
-  const Rr=gS*.42,c=gS/2;view=[];for(let py=0;py<gS;py++)for(let px=0;px<gS;px++){const vx=(px-c)/Rr,vy=(c-py)/Rr,d=vx*vx+vy*vy;if(d<1)view.push(py*gS+px,vx,vy,Math.sqrt(1-d))}
-  view=Float32Array.from(view)}
-function drawGlobe(){if(!texData||!gimg)return;const D=gimg.data;D.fill(0);
-  const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX),K=180/Math.PI;
+  const Rr=gS*.40,c=gS/2,v=[];for(let py=0;py<gS;py++)for(let px=0;px<gS;px++){const vx=(px-c+.5)/Rr,vy=(c-py-.5)/Rr,d=vx*vx+vy*vy;if(d<1)v.push(py*gS+px,vx,vy,Math.sqrt(1-d))}
+  view=Float32Array.from(v);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;stars=Array.from({length:150},()=>[rnd()*gS,rnd()*gS,rnd()*1.1+.25,rnd()])}
+function drawGlobe(){if(!texReady||!gimg)return;const D=gimg.data;D.fill(0);
+  const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX),K=180/Math.PI,Lx=-.45,Ly=.5,Lz=.74;
   for(let k=0;k<view.length;k+=4){const o=view[k]*4,vx=view[k+1],vy=view[k+2],vz=view[k+3];
-    // inverse rotation: undo X tilt, then Y spin
     const y1=vy*cx+vz*sx,z1=-vy*sx+vz*cx,x2=vx*cy-z1*sy,z2=vx*sy+z1*cy;
-    const lat=Math.asin(Math.max(-1,Math.min(1,y1)))*K,lon=Math.atan2(x2,z2)*K;
-    const u=Math.min(TW-1,((lon+180)/360*TW)|0),v=Math.min(TH-1,((90-lat)/180*TH)|0),t=(v*TW+u)*4,sh=.35+.65*vz;
-    D[o]=texData[t]*sh;D[o+1]=texData[t+1]*sh;D[o+2]=texData[t+2]*sh;D[o+3]=255}
-  gx.putImageData(gimg,0,0);const c=gS/2,Rr=gS*.42;
-  const halo=gx.createRadialGradient(c,c,Rr*.98,c,c,Rr*1.12);halo.addColorStop(0,'rgba(111,211,196,.35)');halo.addColorStop(1,'rgba(111,211,196,0)');
-  gx.fillStyle=halo;gx.beginPath();gx.arc(c,c,Rr*1.12,0,7);gx.arc(c,c,Rr,0,7,true);gx.fill();
-  const pts=spikeData.map(s=>{const b=project(s.lat,s.lon,1),t=project(s.lat,s.lon,1+s.h);return{...s,b,t}}).filter(s=>s.b[2]>0).sort((a,b)=>a.b[2]-b.b[2]);
-  gx.lineCap='round';for(const s of pts){const X=v=>c+v[0]*Rr,Y=v=>c-v[1]*Rr;gx.strokeStyle=s.sel?'#ffffff':s.col;gx.lineWidth=(s.sel?5:3)*gS/700;
-    gx.beginPath();gx.moveTo(X(s.b),Y(s.b));gx.lineTo(X(s.t),Y(s.t));gx.stroke();gx.fillStyle=gx.strokeStyle;gx.beginPath();gx.arc(X(s.t),Y(s.t),(s.sel?7:4.5)*gS/700,0,7);gx.fill();
-    if(s.sel){gx.font=`600 ${Math.round(15*gS/700)}px Inter,sans-serif`;gx.fillStyle='#fff';gx.fillText(s.label,X(s.t)+10*gS/700,Y(s.t)-6*gS/700)}}}
-function initGlobe(){const el=$('globe');gc=document.createElement('canvas');el.appendChild(gc);paintTexture();sizeGlobe();updateSpikes();
-  const ro=new ResizeObserver(()=>{sizeGlobe();drawGlobe()});ro.observe(el);
-  el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rotY,rotX];auto=false;el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag[2]+(e.clientX-drag[0])*.008;rotX=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.008))});
-  el.addEventListener('pointerup',()=>drag=null);
-  let last=0;const tick=t=>{requestAnimationFrame(tick);if(auto)rotY+=.004;if(layer!=='delta'&&t-last>220){last=t;frameIdx++;paintTexture()}drawGlobe()};requestAnimationFrame(tick);
+    const lat=Math.asin(y1<-1?-1:y1>1?1:y1)*K,lon=Math.atan2(x2,z2)*K;
+    const t=((Math.min(TH-1,((90-lat)/180*TH)|0))*TW+Math.min(TW-1,((lon+180)/360*TW)|0))*4;
+    const lam=vx*Lx+vy*Ly+vz*Lz,sh=.3+.85*(lam>0?lam:0),rim=(1-vz)*(1-vz)*(1-vz)*95;
+    D[o]=tex[t]*sh+rim*.35;D[o+1]=tex[t+1]*sh+rim*.85;D[o+2]=tex[t+2]*sh+rim;D[o+3]=255}
+  gx.putImageData(gimg,0,0);const c=gS/2,Rr=gS*.40,S=gS/700;
+  gx.globalCompositeOperation='destination-over';for(const[x,y,r,a]of stars){gx.fillStyle=`rgba(230,245,238,${.2+a*.5})`;gx.beginPath();gx.arc(x,y,r*S*1.4,0,2*Math.PI);gx.fill()}
+  gx.globalCompositeOperation='source-over';
+  const halo=gx.createRadialGradient(c,c,Rr*.97,c,c,Rr*1.17);halo.addColorStop(0,'rgba(111,211,196,.45)');halo.addColorStop(.3,'rgba(111,211,196,.13)');halo.addColorStop(1,'rgba(111,211,196,0)');
+  gx.fillStyle=halo;gx.beginPath();gx.arc(c,c,Rr*1.17,0,2*Math.PI);gx.moveTo(c+Rr,c);gx.arc(c,c,Rr,0,2*Math.PI,true);gx.fill();
+  pts=spikes.map(s=>({...s,b:project(s.lat,s.lon,1),t:project(s.lat,s.lon,1+s.h)})).filter(s=>s.b[2]>-.02).sort((a,b)=>a.t[2]-b.t[2]);
+  gx.lineCap='round';
+  for(const s of pts){const bx=c+s.b[0]*Rr,by=c-s.b[1]*Rr,tx=c+s.t[0]*Rr,ty=c-s.t[1]*Rr,on=s.id===sel||s.id===hover;
+    const gr=gx.createLinearGradient(bx,by,tx,ty);gr.addColorStop(0,s.col+'40');gr.addColorStop(1,s.col);
+    gx.strokeStyle=on?'#ffffff':gr;gx.lineWidth=(on?5:3.2)*S;gx.beginPath();gx.moveTo(bx,by);gx.lineTo(tx,ty);gx.stroke();
+    gx.fillStyle=on?'#ffffff':s.col;gx.shadowColor=s.col;gx.shadowBlur=(on?18:10)*S;gx.beginPath();gx.arc(tx,ty,(on?7:4.5)*S,0,2*Math.PI);gx.fill();gx.shadowBlur=0;
+    s.sx=tx/gS;s.sy=ty/gS;
+    if(s.id===sel&&s.b[2]>0){const label=s.city+'  '+pct(s.v);gx.font=`600 ${Math.round(15*S)}px Inter,sans-serif`;const w=gx.measureText(label).width+16*S,lx=Math.max(4,Math.min(tx+10*S,gS-w-4)),ly=Math.max(4,ty-32*S);
+      gx.fillStyle='rgba(6,20,26,.9)';gx.strokeStyle='rgba(255,255,255,.35)';gx.lineWidth=S;gx.beginPath();gx.roundRect(lx,ly,w,24*S,6*S);gx.fill();gx.stroke();gx.fillStyle='#fff';gx.fillText(label,lx+8*S,ly+16.5*S)}}}
+function initGlobe(){const el=$('globe');gc=document.createElement('canvas');el.prepend(gc);paintTexture();sizeGlobe();
+  new ResizeObserver(()=>{sizeGlobe();drawGlobe()}).observe(el);
+  el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rotY,rotX];moved=0;auto=false;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();
+    if(drag){moved+=Math.abs(e.movementX)+Math.abs(e.movementY);rotY=drag[2]+(e.clientX-drag[0])*.008;rotX=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.008));return}
+    const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;let best=null,bd=.035;
+    for(const s of pts){if(s.b[2]<=0)continue;const d=Math.hypot(s.sx-x,s.sy-y);if(d<bd){bd=d;best=s}}
+    const tip=$('tip');if(best){hover=best.id;tip.style.display='block';tip.style.left=(best.sx*100)+'%';tip.style.top=(best.sy*100)+'%';
+      tip.innerHTML=`<b>${esc(best.name)}</b>${esc(best.city)} · ${TYPE[best.type][0]}<br><span class="${best.v<0?'neg':'pos'}">${pct(best.v)}</span> · ${usd(best.nav)}`}else{hover=null;tip.style.display='none'}});
+  el.addEventListener('pointerup',()=>{drag=null;if(moved<4&&hover)select(hover,false)});
+  el.addEventListener('pointerleave',()=>{hover=null;$('tip').style.display='none'});
+  let last=0;const tick=t=>{requestAnimationFrame(tick);if(auto)rotY+=.0022;if(layer!=='delta'&&t-last>260){last=t;frameIdx++;paintTexture()}drawGlobe()};requestAnimationFrame(tick);
   const L=['base','top','delta'];for(const k of L)$('g-'+k).addEventListener('click',()=>{layer=k;for(const j of L)$('g-'+j).setAttribute('aria-pressed',j===k);paintTexture()})}
-function updateSpikes(){const S=R.scenarios[scen];if(!S)return;const mx=Math.max(...S.assets.map(a=>Math.abs(a.nav_med)),1e-9);
-  spikeData=S.assets.map(r=>{const a=R.assets.find(x=>x.id===r.id);return{lat:a.lat,lon:a.lon,h:.05+.45*Math.abs(r.nav_med)/mx,col:r.nav_med<0?'#ff6f59':'#6fd3c4',sel:r.id===sel,label:a.name.split(' ').slice(0,3).join(' ')+' '+pct(r.noi_med)}})}
-function focusAsset(id){const a=R.assets.find(x=>x.id===id);if(!a)return;auto=false;rotY=-a.lon*Math.PI/180;rotX=a.lat*Math.PI/180;if(matchMedia('(max-width:900px)').matches)$('globe').scrollIntoView({behavior:'smooth',block:'center'})}
+function updateSpikes(){const mx=Math.max(...ASSETS.map(a=>Math.abs(a.n2*a.value_musd)),1e-9);
+  spikes=ASSETS.map(a=>{const n=navAt(a);return{id:a.id,name:a.name,city:a.city,type:a.asset_type,lat:a.lat,lon:a.lon,v:noiAt(a),nav:n,h:.015+.42*Math.abs(n)/mx,col:n<0?'#ff6f59':'#6fd3c4'}})}
+function focusAsset(id,scroll){const a=ASSETS.find(x=>x.id===id);if(!a)return;auto=false;const ty=-a.lon*Math.PI/180,tx=a.lat*Math.PI/180*.85,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dy=((ty-rotY)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,y0=rotY,x0=rotX,t0=performance.now();
+  const step=t=>{const f=reduce?1:Math.min(1,(t-t0)/800),e=1-Math.pow(1-f,3);rotY=y0+dy*e;rotX=x0+(tx-x0)*e;if(f<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  if(scroll)$('globe').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
 
-function params(){const rows=[];for(const[t,p]of Object.entries(R.params))for(const[k,v]of Object.entries(p))rows.push(`<tr><td>${TYPE[t]||esc(t)}</td><td>${esc(k.replaceAll('_',' '))}</td><td class="n">${esc(v)}</td></tr>`);$('ptbl').tBodies[0].innerHTML=rows.join('');
-  $('method').textContent=`Data: ERA5, the global reconstruction of past weather from the European Centre for Medium-Range Weather Forecasts, every 6 hours on a 1.5° grid. Model: ${R.meta.model}. Scenarios: ${R.meta.forcing}. It runs on a laptop CPU in about five minutes.`}
+/* ---------- model ladder ---------- */
+function ladder(){const L=[
+  ['Full physics climate model','e.g. the CMIP6 models behind IPCC reports','Solves the equations of fluid motion, radiation and moisture on a 3D grid of the whole atmosphere and ocean, step by step.','Physically consistent; can simulate futures never seen before.','Months on a supercomputer per scenario; coarse 100 km grid; small processes like clouds still approximated.',5,false],
+  ['Hybrid physics + AI','e.g. Google NeuralGCM','Keeps the physics solver for winds and large-scale flow, and lets a neural network learn the small-scale processes physics gets wrong.','Physics where it is trusted, learning where it is weak; very accurate weather and climate statistics.','Still needs a GPU and large training data; newer, less battle-tested.',4,false],
+  ['Pure AI emulator','e.g. Ai2 ACE2, 450M parameters','A neural network trained on 80 years of reanalysis learns to step the atmosphere forward 6 hours at a time; ocean temperatures are fed in.','Around 1,500 simulated years a day on one GPU; full daily weather everywhere.','Can drift outside its training range (+2 °C oceans is at the edge); a black box. Built here, ready to run on a rented GPU.',3,false],
+  ['Pattern scaling + real weather','This page','For each place, measure how temperature and rain moved per degree of global warming over 44 years, then replay real recent years shifted by that pattern.','Runs on a laptop in five minutes; every number traceable; keeps real heatwaves and droughts.','Assumes changes scale smoothly with global temperature; no new weather patterns; rain trends are noisy.',1,true]];
+  $('ladder').innerHTML=L.map(([t,ex,how,pro,con,c,here])=>`<div class="rung${here?' here':''}"><span class="tag">${here?'Used here':ex}</span><h3 style="margin:0">${t}</h3><dl><dt>How it works</dt><dd>${how}</dd><dt>Strength</dt><dd>${pro}</dd><dt>Weakness</dt><dd>${con}</dd><dt>Compute</dt><dd><div class="cost" aria-label="${c} of 5">${Array.from({length:5},(_,i)=>`<i style="height:${6+i*4}px;opacity:${i<c?1:.15}"></i>`).join('')}</div></dd></dl></div>`).join('')}
+
+function params(){const rows=[];for(const[t,p]of Object.entries(R.params))for(const[k,v]of Object.entries(p))rows.push(`<tr><td>${TYPE[t]?TYPE[t][0]:esc(t)}</td><td>${esc(k.replaceAll('_',' '))}</td><td class="n">${esc(v)}</td></tr>`);$('ptbl').tBodies[0].innerHTML=rows.join('');
+  $('method').textContent=`Data: ERA5, the standard global record of past weather, every 6 hours on a 1.5° grid. Model: ${R.meta.model}. Scenarios: ${R.meta.forcing}. The whole pipeline runs on a laptop in about five minutes.`}
 
 load().catch(e=>{$('status').textContent='Could not load data: '+e.message})
 }

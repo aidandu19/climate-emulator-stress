@@ -127,7 +127,7 @@ def main() -> None:
     land = a.reduced / "land.npz"
     if land.exists():
         z = np.load(land)
-        write_png(a.out / "land.png", z["land"])
+        write_png(a.out / "land.png", z["land"].astype("uint8") * 255)
         res["land"] = {"shape": list(z["land"].shape), "lat0": float(z["lat"][0]),
                        "lat1": float(z["lat"][-1]), "lon0": float(z["lon"][0])}
 
