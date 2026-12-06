@@ -108,7 +108,14 @@ def main() -> None:
             wk = z["t2m"][::7]
             (a.out / f"frames_{s}.bin").write_bytes(wk.tobytes())
             res["frames"][s] = {"shape": list(wk.shape), "tmin": float(z["tmin"]), "tmax": float(z["tmax"]),
-                                "lat0": float(z["lat"][0]), "lon0": float(z["lon"][0])}
+                                "lat0": float(z["lat"][0]), "lat1": float(z["lat"][-1]), "lon0": float(z["lon"][0])}
+
+    land = a.reduced / "land.npz"
+    if land.exists():
+        z = np.load(land)
+        (a.out / "land.bin").write_bytes(z["land"].astype("uint8").tobytes())
+        res["land"] = {"shape": list(z["land"].shape), "lat0": float(z["lat"][0]),
+                       "lat1": float(z["lat"][-1]), "lon0": float(z["lon"][0])}
 
     (a.out / "results.json").write_text(json.dumps(res, separators=(",", ":")))
     print("site data in", a.out)

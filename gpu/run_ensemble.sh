@@ -26,5 +26,13 @@ for s in base plus1 plus2; do
   python gpu/reduce.py "$OUT/$s" --scenario "$s" --out "$RED"
   rm -f "$OUT/$s"/*predictions*.nc
 done
+python - "$ROOT" "$RED" <<'PY'
+import sys, numpy as np, xarray as xr
+ds = xr.open_dataset(f"{sys.argv[1]}/forcing_data/forcing_2001.nc")
+name = next(n for n in ("land_fraction", "land_sea_mask", "LAND") if n in ds)
+lf = ds[name]
+if "time" in lf.dims: lf = lf.isel(time=0)
+np.savez_compressed(f"{sys.argv[2]}/land.npz", land=(lf.values > 0.5).astype("uint8"), lat=ds["lat"].values, lon=ds["lon"].values)
+PY
 nvidia-smi --query-gpu=name,memory.used --format=csv >> "$RED/timings.txt"
 ls -la "$RED"
