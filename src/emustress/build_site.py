@@ -60,12 +60,18 @@ def main() -> None:
 
     pf = pd.read_csv(a.portfolio)
     base = xr.open_dataset(a.reduced / "hazards_base.nc")
+    mp = a.reduced / "meta.json"
+    meta_in = json.loads(mp.read_text()) if mp.exists() else {}
+    if meta_in.get("method", "").startswith("pattern"):
+        meta_in["model"] = "Pattern-scaling emulator fitted per 1.5 degree cell on ERA5 1979-2022"
+        meta_in["forcing"] = "each of 2013-2022 replayed with +1 C and +2 C more global warming"
     res = {
         "meta": {
-            "model": "ACE2-ERA5 (Ai2), 1 deg, 6-hourly",
-            "forcing": "observed 2001-2010 SST and sea ice, +0/+1/+2 C uniform SST offset",
+            "model": meta_in.get("model", "ACE2-ERA5 (Ai2), 1 deg, 6-hourly"),
+            "forcing": meta_in.get("forcing", "observed 2001-2010 SST and sea ice, +0/+1/+2 C uniform SST offset"),
             "members": int(base.sizes["sample"]),
-            "years": float(base.attrs.get("n_years", 0)),
+            "years": float(base.attrs.get("n_years", 1)),
+            "extra": meta_in,
         },
         "assets": pf.to_dict("records"),
         "scenarios": {},

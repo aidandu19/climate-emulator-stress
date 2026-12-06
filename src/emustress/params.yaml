@@ -1,3 +1,4 @@
+# Total NOI change per asset is floored at -60% (see loss.py).
 # Hazard-to-NOI sensitivities by asset type.
 # Every number here is an explicit, editable assumption. They are deliberately
 # simple, first-order and sourced where a public anchor exists; the point of the
@@ -19,15 +20,16 @@ solar_pv:
   temp_coeff_per_degC: -0.004  # crystalline-Si power temperature coefficient, ~-0.4%/C (datasheet norm)
 
 farmland:
-  margin: 0.35
-  yield_per_kdd: -0.003        # yield change per extra degree-day above 29 C
-                               # anchored on Schlenker & Roberts (2009, PNAS) nonlinearity, softened for mixed crops
+  margin: 0.80                 # investor owns the land and earns rent; rents follow crop margins
+  yield_per_kdd: -0.001        # yield change per extra degree-day above 29 C (all-year, from daily max)
+                               # Schlenker & Roberts (2009, PNAS) find ~-0.6%/DD on growing-season data;
+                               # our all-year daily-max count is roughly 3-5x larger, so we scale down
   yield_per_dry_day: -0.004    # per extra day added to the longest dry spell
-  floor: -0.60
+  floor: -0.40                 # most yield loss we allow from heat alone (adaptation, crop switching)
 
 hydro:
   margin: 0.65
-  runoff_elasticity_to_precip: 2.0   # runoff moves ~1.5-2.5x precipitation (Sankarasubramanian et al. 2001)
+  runoff_elasticity_to_precip: 1.5   # runoff moves ~1.5-2.5x precipitation; low end used (Sankarasubramanian et al. 2001)
   generation_per_degC: -0.015        # extra evaporation and earlier melt per C of warming
 
 logistics:

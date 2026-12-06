@@ -1,0 +1,21 @@
+{
+ "method": "pattern scaling on ERA5",
+ "years": [
+  1979,
+  2022
+ ],
+ "recent": [
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022
+ ],
+ "gmst_trend_per_decade": 0.19034838243271968,
+ "land_warming_per_degree_global": 1.383141415915448
+}

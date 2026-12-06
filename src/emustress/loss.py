@@ -66,7 +66,7 @@ def noi_change(asset_type: str, h0: dict, h1: dict) -> dict:
     else:
         raise KeyError(asset_type)
 
-    total = float(np.clip(sum(drivers.values()), -1.0, 1.0))
+    total = float(np.clip(sum(drivers.values()), -0.6, 1.0))
     return {"total": total, "drivers": {k: float(v) for k, v in drivers.items()}}
 
 

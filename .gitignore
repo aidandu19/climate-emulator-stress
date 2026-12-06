@@ -2,3 +2,5 @@ __pycache__/
 *.nc
 *.tar
 runs/
+data/reduced/annual_indices.nc
+data/reduced/latest_daily.npy
