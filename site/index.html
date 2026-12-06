@@ -23,8 +23,8 @@ h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(22px,2.6vw,30px)}
 .mute{color:var(--mute)}.small{font-size:13px}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
-.fig1{border-top:1px solid #1d3d48;padding-top:10px}.fig1 b{display:block;font:700 clamp(24px,3vw,34px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
-.globe{position:relative;aspect-ratio:1;max-height:640px;width:100%}.globe canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}
+.fig1{border-top:1px solid #1d3d48;padding-top:10px}.fig1 b{display:block;font:700 clamp(20px,2.2vw,28px)/1.15 "Inter Tight",sans-serif}
+.globe{position:relative;aspect-ratio:1;max-width:640px;width:100%;margin-inline:auto;touch-action:none}.globe canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .legend{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}.ramp{height:10px;flex:1;min-width:120px;border-radius:5px}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #2c5562;background:transparent;color:inherit;cursor:pointer}
@@ -52,17 +52,17 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 <section class="band top"><div class="wrap hero">
   <div>
-    <p class="mute small" id="kicker">AI climate emulator stress test of an illustrative real-asset portfolio</p>
+    <p class="mute small" id="kicker">Climate emulator stress test of an illustrative real-asset portfolio</p>
     <h1 id="headline">Warmer oceans, thinner margins</h1>
     <p id="lede" class="mute">Loading emulator output…</p>
     <div class="figs" id="figs"></div>
     <div class="ctl" role="group" aria-label="Scenario">
-      <button id="s-plus1" aria-pressed="false">+1 °C ocean</button>
-      <button id="s-plus2" aria-pressed="true">+2 °C ocean</button>
+      <button id="s-plus1" aria-pressed="false">+1 °C warmer</button>
+      <button id="s-plus2" aria-pressed="true">+2 °C warmer</button>
     </div>
     <div class="ctl" role="group" aria-label="Globe layer">
-      <button id="g-base" aria-pressed="false">Today's climate</button>
-      <button id="g-top" aria-pressed="false">+2 °C world</button>
+      <button id="g-base" aria-pressed="false">2022 as observed</button>
+      <button id="g-top" aria-pressed="false">2022, 2 °C warmer</button>
       <button id="g-delta" aria-pressed="true">Hot-day change</button>
     </div>
     <div class="legend"><span id="lg-lo"></span><div class="ramp" id="ramp"></div><span id="lg-hi"></span></div>
@@ -73,16 +73,16 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 
 <section class="band light"><div class="wrap">
   <h2 id="t-assets">Where the value goes</h2>
-  <p class="mute">Each row is one asset. The bar shows every ensemble member's NAV impact; the red ticks are members, so a tight cluster means the signal beats the weather noise. Select a row to see what drives it.</p>
+  <p class="mute">Each row is one asset. Each red tick is one replayed year (2013 to 2022). A tight cluster means the result holds whatever the weather did that year; a wide one means it depends on luck. Select a row to see what drives it.</p>
   <div class="grid2">
-    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Asset</th><th>Type</th><th class="n">Value $m</th><th class="n">NAV impact</th><th>Member spread</th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Asset</th><th>Type</th><th class="n">Value $m</th><th class="n">NAV impact</th><th>Spread across years</th></tr></thead><tbody></tbody></table></div>
     <div class="card" id="detail"><p class="mute">Select an asset.</p></div>
   </div>
 </div></section>
 
 <section class="band light"><div class="wrap">
   <h2>What the emulator changed, everywhere</h2>
-  <p class="mute">Ensemble-median change between the +2 °C ocean run and today's run, same years, same weather seeds. Click a map to swap the field.</p>
+  <p class="mute">Median change across the ten replayed years when the world is 2 °C warmer than today. Pick a field.</p>
   <div class="ctl" role="group" aria-label="Field" id="fbtns"></div>
   <canvas class="map" id="map" width="360" height="180"></canvas>
   <div class="legend"><span id="ml-lo"></span><div class="ramp" id="mramp"></div><span id="ml-hi"></span></div>
@@ -92,8 +92,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <div>
     <h2>How it was made</h2>
     <p id="method"></p>
-    <p>Losses are driven only by the difference between two runs of the same model from the same starting weather, so the emulator's own biases cancel. That is the delta method, and it is why the absolute temperatures on the globe matter less than the change.</p>
-    <p class="mute small">This is a sensitivity experiment, not a forecast: a uniform ocean warming applied to 2001-2010 weather. The portfolio is illustrative, built for the demo. Damage sensitivities are first-order public anchors and editable below.</p>
+    <p>Losses come only from the difference between the same real year as it happened and as it would play out warmer, so quirks of the data cancel out. That is the delta method, and it is why the change matters more than the absolute temperatures on the globe.</p>
+    <p class="mute small">This is a sensitivity experiment, not a forecast: real 2013-2022 weather shifted by each place's own warming pattern. Today is roughly 1.2 °C above pre-industrial, so +2 °C here is roughly a 3 °C world. The portfolio is illustrative, built for the demo. Damage sensitivities are first-order public anchors and editable below.</p>
   </div>
   <div class="card">
     <h2>Assumptions</h2>
@@ -101,7 +101,6 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   </div>
 </div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -116,13 +115,13 @@ function ramp(stops,t){t=Math.max(0,Math.min(1,t));for(let i=1;i<stops.length;i+
 const css=stops=>'linear-gradient(90deg,'+stops.map(([t,c])=>`rgb(${c}) ${t*100}%`).join(',')+')';
 let R,fields,land,frames={},scen='plus2',layer='delta',sel=null,field='dhot';
 
-async function getBin(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return new Uint8Array(await r.arrayBuffer())}
+async function getBin(u){const r=await fetch(u);if(!r.ok)throw new Error(u);const bm=await createImageBitmap(await r.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'});const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bm,0,0);const d=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];return o}
 async function load(){
   $('status').textContent='Loading results…';
   R=await (await fetch('data/results.json')).json();
-  fields=await getBin('data/fields.bin');
-  if(R.land)land=await getBin('data/land.bin');
-  for(const k of Object.keys(R.frames)){$('status').textContent='Loading globe frames ('+k+')…';frames[k]=await getBin('data/frames_'+k+'.bin')}
+  fields=await getBin('data/fields.png');
+  if(R.land)land=await getBin('data/land.png');
+  for(const k of Object.keys(R.frames)){$('status').textContent='Loading globe frames ('+k+')…';frames[k]=await getBin('data/frames_'+k+'.png')}
   $('status').textContent='';
   render();initGlobe();drawMap();params();
 }
@@ -132,12 +131,12 @@ function render(){
   const tv=R.assets.reduce((a,b)=>a+b.value_musd,0),nav=S.nav_total_med,m=S.nav_total_members;
   const worst=[...S.assets].sort((a,b)=>a.nav_med-b.nav_med)[0],wa=R.assets.find(a=>a.id===worst.id);
   const lbl=scen==='plus2'?'+2 °C':'+1 °C';
-  $('headline').textContent=`${lbl} of ocean warming takes ${usd(nav).replace('−','')} off a $${(tv/1000).toFixed(1)}bn real-asset book`;
-  $('lede').textContent=`An open AI climate emulator re-ran a decade of global weather with warmer seas, ${R.meta.members} times each. The heat and rainfall it produced were turned into operating costs and revenue at ${R.assets.length} assets.`;
+  $('headline').textContent=`${lbl} more global warming takes ${usd(nav).replace('−','')} off a $${(tv/1000).toFixed(1)}bn real-asset book`;
+  $('lede').textContent=`We learned how 44 years of real global weather shifted with each degree of warming, then replayed every year from 2013 to 2022 in a hotter world. The extra heat and changed rainfall were turned into operating costs and revenue at ${R.assets.length} assets.`;
   $('figs').innerHTML=[
     ['Portfolio NAV impact',pct(nav/tv)],
-    ['Range across members',usd(Math.max(...m))+' to '+usd(Math.min(...m)).replace('−$','$')],
-    ['Hardest hit',esc(wa.name.split(' ').slice(0,3).join(' '))+' '+pct(worst.noi_med)],
+    ['Range across replayed years','−$'+Math.abs(Math.max(...m)).toFixed(0)+'m to −$'+Math.abs(Math.min(...m)).toFixed(0)+'m'],
+    ['Hardest hit: '+esc(wa.name),pct(worst.noi_med)],
   ].map(([k,v])=>`<div class="fig1"><span class="mute small">${k}</span><b>${v}</b></div>`).join('');
   for(const s of['plus1','plus2'])$('s-'+s).setAttribute('aria-pressed',s===scen);
   const rows=[...S.assets].sort((a,b)=>a.nav_med-b.nav_med);
@@ -151,7 +150,7 @@ function detail(){
   if(!r){$('detail').innerHTML='<p class="mute">Select an asset to see its drivers.</p>';return}
   const a=R.assets.find(x=>x.id===sel),d=Object.entries(r.drivers),mx=Math.max(...d.map(([,v])=>Math.abs(v)),1e-9);
   const H=[['tmax_mean','Mean daily max','°C',1],['hot_days_35','Days above 35 °C','',0],['cdd18','Cooling degree days','',0],['kdd29','Extreme heat degree days','',0],['precip','Rainfall','mm',0],['dry_spell','Longest dry spell','days',0]];
-  $('detail').innerHTML=`<h2>${esc(a.name)}</h2><p class="mute">${TYPE[a.asset_type]} in ${esc(a.city)}. NAV impact ${pct(r.noi_med)} (${usd(r.nav_med)}), members ${pct(r.noi_hi)} to ${pct(r.noi_lo)}.</p>`+
+  $('detail').innerHTML=`<h2>${esc(a.name)}</h2><p class="mute">${TYPE[a.asset_type]} in ${esc(a.city)}. NAV impact ${pct(r.noi_med)} (${usd(r.nav_med)}), range ${pct(r.noi_hi)} to ${pct(r.noi_lo)} across years.</p>`+
    d.map(([k,v])=>`<div class="drv"><span>${esc(k)}</span><div class="bar" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%;${v>0?'background:#2c8c7c':''}"></div><span class="n">${pct(v)}</span></div>`).join('')+
    `<table style="margin-top:14px"><thead><tr><th>Emulated at this cell</th><th class="n">Today</th><th class="n">${scen==='plus2'?'+2 °C':'+1 °C'}</th></tr></thead><tbody>`+
    H.map(([k,l,u,dp])=>`<tr><td>${l}${u?' ('+u+')':''}</td><td class="n">${(+r.h0[k]).toFixed(dp)}</td><td class="n">${(+r.h1[k]).toFixed(dp)}</td></tr>`).join('')+'</tbody></table>';
@@ -169,54 +168,64 @@ function fieldRGBA(name,W,H){const F=R.fields,m=F.maps[name],[h,w]=F.shape,src=f
     const i=gridI(lat,F,h),j=Math.round((((lon-F.lon0)%360+360)%360)/360*w)%w;
     const t=src[i*w+j]/254;let c;
     if(div)c=ramp(DIV,1-t);else{const u=(t-zero)/(1-zero);c=u<0?ramp(DIV,.5+u*.5):ramp(STOPS,.45+u*.55)}
-    const o=(y*W+x)*4;img.set(c,o);img[o+3]=255;if(!isLand(lat,lon)){img[o]*=.55;img[o+1]*=.55;img[o+2]*=.6}}
+    const o=(y*W+x)*4;img.set(isLand(lat,lon)?c:[14,44,56],o);img[o+3]=255}
   return img}
 const gridI=(lat,g,h)=>Math.max(0,Math.min(h-1,Math.round((lat-g.lat0)/(g.lat1-g.lat0)*(h-1))));
 function isLand(lat,lon){if(!land)return true;const[h,w]=R.land.shape,i=gridI(lat,R.land,h),j=Math.round((((lon-R.land.lon0)%360+360)%360)/360*w)%w;return land[Math.max(0,Math.min(h-1,i))*w+j]===1}
 function drawMap(){const c=$('map'),g=c.getContext('2d'),img=g.createImageData(360,180);img.data.set(fieldRGBA(field,360,180));g.putImageData(img,0,0);
-  const m=R.fields.maps[field],[l,u,dp]=FL[field];$('ml-lo').textContent=m.lo.toFixed(dp)+u;$('ml-hi').textContent=m.hi.toFixed(dp)+u;
-  $('mramp').style.background=m.kind==='pct'?css(DIV.map(([t,c])=>[1-t,c]).reverse()):css([[0,ramp(DIV,.5-(0-m.lo)/(m.hi-m.lo)*.5)],[(0-m.lo)/(m.hi-m.lo),[240,240,235]],[1,ramp(STOPS,1)]])}
+  const m=R.fields.maps[field],[l,u,dp]=FL[field],dr=m.kind==='pct';$('ml-lo').textContent=dr?'Wetter +'+m.hi+'%':m.lo.toFixed(dp)+u;$('ml-hi').textContent=dr?'Drier '+m.lo+'%':'+'+m.hi.toFixed(dp)+u;
+  $('mramp').style.background=m.kind==='pct'?css(DIV):css([[0,ramp(DIV,.5-(0-m.lo)/(m.hi-m.lo)*.5)],[(0-m.lo)/(m.hi-m.lo),[240,240,235]],[1,ramp(STOPS,1)]])}
 
-/* ---------- globe ---------- */
-let renderer,scene,camera,globe,tex,texCanvas,spikes=[],frameIdx=0,drag=null,rotY=1.2,rotX=.35,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-function paintTexture(){const W=512,H=256,g=texCanvas.getContext('2d'),img=g.createImageData(W,H);
-  if(layer==='delta'){img.data.set(fieldRGBA('dhot',W,H));$('lg-lo').textContent=R.fields.maps.dhot.lo+' days';$('lg-hi').textContent='+'+R.fields.maps.dhot.hi+' days >35 °C';$('ramp').style.background=css(STOPS)}
+/* ---------- globe (canvas 2D orthographic, no WebGL) ---------- */
+let texCanvas=document.createElement('canvas'),texData=null,frameIdx=0,drag=null,rotY=1.2,rotX=.35,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TW=512,TH=256;texCanvas.width=TW;texCanvas.height=TH;
+let gc,gx,gimg,gS=0,view=null,spikeData=[];
+function paintTexture(){const g=texCanvas.getContext('2d'),img=g.createImageData(TW,TH);
+  if(layer==='delta'){img.data.set(fieldRGBA('dhot',TW,TH));$('lg-lo').textContent=R.fields.maps.dhot.lo+' days';$('lg-hi').textContent='+'+R.fields.maps.dhot.hi+' extra days above 35 °C';$('ramp').style.background=css([[0,ramp(DIV,.5-(0-R.fields.maps.dhot.lo)/(R.fields.maps.dhot.hi-R.fields.maps.dhot.lo)*.5)],[(0-R.fields.maps.dhot.lo)/(R.fields.maps.dhot.hi-R.fields.maps.dhot.lo),[240,240,235]],[1,ramp(STOPS,1)]])}
   else{const key=layer==='base'?'base':Object.keys(R.frames).find(k=>k!=='base'),f=R.frames[key],buf=frames[key];
     if(!buf){layer='delta';return paintTexture()}
     const[n,h,w]=f.shape,off=(frameIdx%n)*h*w;
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const lat=90-(y+.5)/H*180,lon=(x+.5)/W*360-180;
+    for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){const lat=90-(y+.5)/TH*180,lon=(x+.5)/TW*360-180;
       const i=gridI(lat,f,h),j=Math.round((((lon-f.lon0)%360+360)%360)/360*w)%w;
-      const q=buf[off+i*w+j]/255,T=f.tmin+q*(f.tmax-f.tmin),c=ramp(STOPS,(T+30)/75),o=(y*W+x)*4;img.data.set(c,o);img.data[o+3]=255;
+      const q=buf[off+i*w+j]/255,T=f.tmin+q*(f.tmax-f.tmin),c=ramp(STOPS,(T+30)/75),o=(y*TW+x)*4;img.data.set(c,o);img.data[o+3]=255;
       if(!isLand(lat,lon)){img.data[o]*=.6;img.data[o+1]*=.6;img.data[o+2]*=.7}}
-    $('lg-lo').textContent='−30 °C';$('lg-hi').textContent='45 °C daily mean, week '+(frameIdx%n+1);$('ramp').style.background=css(STOPS)}
-  g.putImageData(img,0,0);if(tex)tex.needsUpdate=true}
-function ll2v(lat,lon,r){const p=(90-lat)*Math.PI/180,t=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t))}
-function initGlobe(){
-  if(!window.THREE){$('status').textContent='3D library did not load; tables and maps still work.';return}
-  const el=$('globe');renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));el.appendChild(renderer.domElement);
-  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.z=4.2;
-  texCanvas=document.createElement('canvas');texCanvas.width=512;texCanvas.height=256;paintTexture();
-  tex=new THREE.CanvasTexture(texCanvas);
-  globe=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshBasicMaterial({map:tex}));scene.add(globe);
-  const halo=new THREE.Mesh(new THREE.SphereGeometry(1.06,64,48),new THREE.MeshBasicMaterial({color:0x6fd3c4,transparent:true,opacity:.08,side:THREE.BackSide}));scene.add(halo);
-  updateSpikes();
-  const size=()=>{const w=el.clientWidth;renderer.setSize(w,w,false);camera.aspect=1;camera.updateProjectionMatrix()};new ResizeObserver(size).observe(el);size();
+    $('lg-lo').textContent='−30 °C';$('lg-hi').textContent='45 °C daily mean, week '+(frameIdx%n+1)+' of 52';$('ramp').style.background=css(STOPS)}
+  texData=img.data}
+function project(lat,lon,r){const p=lat*Math.PI/180,l=lon*Math.PI/180;let x=r*Math.cos(p)*Math.sin(l),y=r*Math.sin(p),z=r*Math.cos(p)*Math.cos(l);
+  const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);[x,z]=[x*cy+z*sy,-x*sy+z*cy];[y,z]=[y*cx-z*sx,y*sx+z*cx];return[x,y,z]}
+function sizeGlobe(){const el=$('globe'),css=el.clientWidth,dpr=Math.min(2,devicePixelRatio||1);gS=Math.round(Math.min(css,720)*dpr);
+  gc.width=gc.height=gS;gx=gc.getContext('2d');gimg=gx.createImageData(gS,gS);
+  // precompute the view-space unit vector of every pixel inside the disc
+  const Rr=gS*.42,c=gS/2;view=[];for(let py=0;py<gS;py++)for(let px=0;px<gS;px++){const vx=(px-c)/Rr,vy=(c-py)/Rr,d=vx*vx+vy*vy;if(d<1)view.push(py*gS+px,vx,vy,Math.sqrt(1-d))}
+  view=Float32Array.from(view)}
+function drawGlobe(){if(!texData||!gimg)return;const D=gimg.data;D.fill(0);
+  const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX),K=180/Math.PI;
+  for(let k=0;k<view.length;k+=4){const o=view[k]*4,vx=view[k+1],vy=view[k+2],vz=view[k+3];
+    // inverse rotation: undo X tilt, then Y spin
+    const y1=vy*cx+vz*sx,z1=-vy*sx+vz*cx,x2=vx*cy-z1*sy,z2=vx*sy+z1*cy;
+    const lat=Math.asin(Math.max(-1,Math.min(1,y1)))*K,lon=Math.atan2(x2,z2)*K;
+    const u=Math.min(TW-1,((lon+180)/360*TW)|0),v=Math.min(TH-1,((90-lat)/180*TH)|0),t=(v*TW+u)*4,sh=.35+.65*vz;
+    D[o]=texData[t]*sh;D[o+1]=texData[t+1]*sh;D[o+2]=texData[t+2]*sh;D[o+3]=255}
+  gx.putImageData(gimg,0,0);const c=gS/2,Rr=gS*.42;
+  const halo=gx.createRadialGradient(c,c,Rr*.98,c,c,Rr*1.12);halo.addColorStop(0,'rgba(111,211,196,.35)');halo.addColorStop(1,'rgba(111,211,196,0)');
+  gx.fillStyle=halo;gx.beginPath();gx.arc(c,c,Rr*1.12,0,7);gx.arc(c,c,Rr,0,7,true);gx.fill();
+  const pts=spikeData.map(s=>{const b=project(s.lat,s.lon,1),t=project(s.lat,s.lon,1+s.h);return{...s,b,t}}).filter(s=>s.b[2]>0).sort((a,b)=>a.b[2]-b.b[2]);
+  gx.lineCap='round';for(const s of pts){const X=v=>c+v[0]*Rr,Y=v=>c-v[1]*Rr;gx.strokeStyle=s.sel?'#ffffff':s.col;gx.lineWidth=(s.sel?5:3)*gS/700;
+    gx.beginPath();gx.moveTo(X(s.b),Y(s.b));gx.lineTo(X(s.t),Y(s.t));gx.stroke();gx.fillStyle=gx.strokeStyle;gx.beginPath();gx.arc(X(s.t),Y(s.t),(s.sel?7:4.5)*gS/700,0,7);gx.fill();
+    if(s.sel){gx.font=`600 ${Math.round(15*gS/700)}px Inter,sans-serif`;gx.fillStyle='#fff';gx.fillText(s.label,X(s.t)+10*gS/700,Y(s.t)-6*gS/700)}}}
+function initGlobe(){const el=$('globe');gc=document.createElement('canvas');el.appendChild(gc);paintTexture();sizeGlobe();updateSpikes();
+  const ro=new ResizeObserver(()=>{sizeGlobe();drawGlobe()});ro.observe(el);
   el.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,rotY,rotX];auto=false;el.setPointerCapture(e.pointerId)});
-  el.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag[2]+(e.clientX-drag[0])*.008;rotX=Math.max(-1.2,Math.min(1.2,drag[3]+(e.clientY-drag[1])*.008))});
+  el.addEventListener('pointermove',e=>{if(!drag)return;rotY=drag[2]+(e.clientX-drag[0])*.008;rotX=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.008))});
   el.addEventListener('pointerup',()=>drag=null);
-  let last=0;const tick=t=>{requestAnimationFrame(tick);if(auto)rotY+=.0025;globe.rotation.set(rotX,rotY,0);
-    if(layer!=='delta'&&t-last>180){last=t;frameIdx++;paintTexture()}renderer.render(scene,camera)};requestAnimationFrame(tick);
-  const L={base:'base',top:'top',delta:'delta'};for(const k in L)$('g-'+k).addEventListener('click',()=>{layer=k;for(const j in L)$('g-'+j).setAttribute('aria-pressed',j===k);paintTexture()});
-}
-function updateSpikes(){if(!globe)return;for(const s of spikes)globe.remove(s);spikes=[];const S=R.scenarios[scen];
-  const mx=Math.max(...S.assets.map(a=>Math.abs(a.nav_med)),1e-9);
-  for(const r of S.assets){const a=R.assets.find(x=>x.id===r.id),h=.04+.5*Math.abs(r.nav_med)/mx,col=r.nav_med<0?0xff6f59:0x6fd3c4;
-    const m=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,h,8),new THREE.MeshBasicMaterial({color:r.id===sel?0xffffff:col}));
-    const p=ll2v(a.lat,a.lon,1+h/2);m.position.copy(p);m.lookAt(0,0,0);m.rotateX(Math.PI/2);globe.add(m);spikes.push(m)}}
-function focusAsset(id){const a=R.assets.find(x=>x.id===id);if(!a)return;auto=false;rotY=-(a.lon+90)*Math.PI/180;rotX=a.lat*Math.PI/180*.8;$('globe').scrollIntoView({behavior:'smooth',block:'center'})}
+  let last=0;const tick=t=>{requestAnimationFrame(tick);if(auto)rotY+=.004;if(layer!=='delta'&&t-last>220){last=t;frameIdx++;paintTexture()}drawGlobe()};requestAnimationFrame(tick);
+  const L=['base','top','delta'];for(const k of L)$('g-'+k).addEventListener('click',()=>{layer=k;for(const j of L)$('g-'+j).setAttribute('aria-pressed',j===k);paintTexture()})}
+function updateSpikes(){const S=R.scenarios[scen];if(!S)return;const mx=Math.max(...S.assets.map(a=>Math.abs(a.nav_med)),1e-9);
+  spikeData=S.assets.map(r=>{const a=R.assets.find(x=>x.id===r.id);return{lat:a.lat,lon:a.lon,h:.05+.45*Math.abs(r.nav_med)/mx,col:r.nav_med<0?'#ff6f59':'#6fd3c4',sel:r.id===sel,label:a.name.split(' ').slice(0,3).join(' ')+' '+pct(r.noi_med)}})}
+function focusAsset(id){const a=R.assets.find(x=>x.id===id);if(!a)return;auto=false;rotY=-a.lon*Math.PI/180;rotX=a.lat*Math.PI/180;if(matchMedia('(max-width:900px)').matches)$('globe').scrollIntoView({behavior:'smooth',block:'center'})}
 
 function params(){const rows=[];for(const[t,p]of Object.entries(R.params))for(const[k,v]of Object.entries(p))rows.push(`<tr><td>${TYPE[t]||esc(t)}</td><td>${esc(k.replaceAll('_',' '))}</td><td class="n">${esc(v)}</td></tr>`);$('ptbl').tBodies[0].innerHTML=rows.join('');
-  $('method').textContent=`Model: ${R.meta.model}. Forcing: ${R.meta.forcing}. ${R.meta.members} members, ${R.meta.years.toFixed(1)} simulated years each, per scenario.`}
+  $('method').textContent=`Data: ERA5, the global reconstruction of past weather from the European Centre for Medium-Range Weather Forecasts, every 6 hours on a 1.5° grid. Model: ${R.meta.model}. Scenarios: ${R.meta.forcing}. It runs on a laptop CPU in about five minutes.`}
 
 load().catch(e=>{$('status').textContent='Could not load data: '+e.message})
 }

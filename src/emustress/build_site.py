@@ -3,8 +3,8 @@
 Inputs (from gpu/reduce.py): hazards_{base,plus1,plus2}.nc, frames_*.npz
 Outputs in site/data/:
   results.json   portfolio + per-asset impacts (median and spread over members)
-  fields.bin     uint8 global delta maps (plus2 - base), see results.json["fields"]
-  frames_*.bin   uint8 weekly 2 m temperature frames for the globe
+  fields.png     uint8 global delta maps (plus2 - base), see results.json["fields"]
+  frames_*.png   uint8 weekly 2 m temperature frames for the globe
 """
 from __future__ import annotations
 
@@ -16,7 +16,15 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
+from PIL import Image
+
 from .loss import PARAMS, portfolio_impact
+
+
+def write_png(path: Path, a: np.ndarray) -> None:
+    """uint8 array of any rank -> lossless greyscale PNG, last axis = width."""
+    a = np.ascontiguousarray(a, dtype="uint8").reshape(-1, a.shape[-1])
+    Image.fromarray(a, mode="L").save(path, optimize=True)
 
 SCENARIOS = ["plus1", "plus2"]
 FIELD_SPECS = {  # name: (index, kind, lo, hi)
@@ -101,7 +109,7 @@ def main() -> None:
         fields[name] = {"index": idx, "kind": kind, "lo": lo, "hi": hi,
                         "offset": sum(x.size for x in blobs)}
         blobs.append(q8(d, lo, hi))
-    (a.out / "fields.bin").write_bytes(b"".join(x.tobytes() for x in blobs))
+    write_png(a.out / "fields.png", np.concatenate(blobs))
     res["fields"] = {"shape": list(blobs[0].shape), "lat0": float(base.lat[0]),
                      "lat1": float(base.lat[-1]), "lon0": float(base.lon[0]), "maps": fields}
 
@@ -112,14 +120,14 @@ def main() -> None:
         if f.exists():
             z = np.load(f)
             wk = z["t2m"][::7]
-            (a.out / f"frames_{s}.bin").write_bytes(wk.tobytes())
+            write_png(a.out / f"frames_{s}.png", wk)
             res["frames"][s] = {"shape": list(wk.shape), "tmin": float(z["tmin"]), "tmax": float(z["tmax"]),
                                 "lat0": float(z["lat"][0]), "lat1": float(z["lat"][-1]), "lon0": float(z["lon"][0])}
 
     land = a.reduced / "land.npz"
     if land.exists():
         z = np.load(land)
-        (a.out / "land.bin").write_bytes(z["land"].astype("uint8").tobytes())
+        write_png(a.out / "land.png", z["land"])
         res["land"] = {"shape": list(z["land"].shape), "lat0": float(z["lat"][0]),
                        "lat1": float(z["lat"][-1]), "lon0": float(z["lon"][0])}
 

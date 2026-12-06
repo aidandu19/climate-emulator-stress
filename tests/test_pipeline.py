@@ -76,5 +76,6 @@ def test_build_site(tmp_path, monkeypatch):
     r = json.loads((out / "results.json").read_text())
     assert set(r["scenarios"]) == {"plus1", "plus2"}
     assert r["scenarios"]["plus2"]["nav_total_med"] < r["scenarios"]["plus1"]["nav_total_med"]
-    assert (out / "fields.bin").stat().st_size == 4 * 4 * 8
-    assert (out / "frames_base.bin").stat().st_size == 53 * 4 * 8
+    from PIL import Image
+    assert Image.open(out / "fields.png").size == (8, 16)
+    assert Image.open(out / "frames_base.png").size == (8, 53 * 4)
