@@ -2,6 +2,12 @@
 
 **Live site: https://aidandu19.github.io/climate-emulator-stress/**
 
+## Launch film
+
+[![55-second launch film, click for the version with sound](docs/media/launch.gif)](docs/media/launch.mp4)
+
+**Why I built it.** In finance, climate risk usually shows up as one score in a spreadsheet. I wanted to connect real weather physics and data science to the numbers a portfolio actually runs on.
+
 What happens to a real-asset portfolio's value if the world gets 1 °C or 2 °C hotter than today?
 This project answers that with real weather, a cheap climate emulator and transparent damage maths,
 and shows it on a spinning globe.
