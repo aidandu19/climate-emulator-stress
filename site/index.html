@@ -256,7 +256,7 @@ function update(light){
   $('headline').textContent=phase==='all'&&dg===0?'Drag the dial to warm the world':(kind?kind+w+' moves this portfolio '+pct(nav/tv):`${w} takes ${Math.abs(nav/tv*100).toFixed(1)}% off this portfolio`);
   const ord=[...ASSETS].sort((a,b)=>noiAt(a)-noiAt(b)),worst=ord[0];
   const rps=ASSETS.map(a=>rpAt(R.extremes[a.id])).sort((a,b)=>a-b),rpm=rps[rps.length>>1];
-  $('figs').innerHTML=[['Range across years','$'+Math.abs(Math.max(...mem)).toFixed(0)+'m to $'+Math.abs(Math.min(...mem)).toFixed(0)+'m'],
+  $('figs').innerHTML=[['Range across years',usd(Math.min(...mem))+' to '+usd(Math.max(...mem))],
     ['Hardest hit',esc(worst.city)+' '+pct(noiAt(worst))],['Today\'s 1-in-50 hottest day',dg?'every '+(rpm<10?rpm.toFixed(1):rpm.toFixed(0))+' years':'every 50 years']]
     .map(([k,v])=>`<div class="fig"><span>${k}</span><b>${v}</b></div>`).join('');
   const by={};for(const a of ASSETS){const s=by[a.asset_type]??={v:0,n:0};s.v+=a.value_musd;s.n+=navAt(a)}

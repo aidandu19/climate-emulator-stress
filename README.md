@@ -15,7 +15,7 @@
 | Median change in portfolio value | -$256m (-4.2%) | -$511m (-8.4%) |
 
 - **Farmland and hydro are hit hardest**, losing 34% and 19% of their value at +2 °C. Solar loses 1%.
-- **The year matters as much as the trend.** At +2 °C the replayed years run from a $3m loss to an $860m loss.
+- **The year matters as much as the trend.** At +2 °C the replayed years run from an $860m loss to a $3m gain.
 - **Rare heat stops being rare.** Today's 1-in-50-year hottest day comes back about every two years.
 
 ![Four maps at +2 °C: extra days above 35 °C, average daily high, cooling demand and rainfall](docs/img/maps.jpg)
